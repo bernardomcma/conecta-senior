@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conecta Sênior</title>
+<meta name="description" content="Cartilha de uso do celular e prevenção de golpes para pessoas idosas. Projeto de extensão UFOP.">
+<style>
+  :root {
+    --fundo: #fffdf7;
+    --texto: #1a1a1a;
+    --primaria: #0b4f8a;
+    --primaria-texto: #ffffff;
+    --cartao: #ffffff;
+    --borda: #c9c2b0;
+    --alerta: #8a1c0b;
+    --alerta-fundo: #fdecea;
+    --ok: #135e2b;
+    --ok-fundo: #e6f4ea;
+    --tamanho: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --fundo: #121212; --texto: #f2f2f2; --primaria: #8cc4ff; --primaria-texto: #0a0a0a;
+      --cartao: #1e1e1e; --borda: #555; --alerta: #ffb4a8; --alerta-fundo: #3a1712;
+      --ok: #9be3ad; --ok-fundo: #11301b;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { font-size: var(--tamanho); }
+  body {
+    margin: 0; background: var(--fundo); color: var(--texto);
+    font-family: Verdana, "Segoe UI", Roboto, sans-serif; line-height: 1.6;
+  }
+  header {
+    background: var(--primaria); color: var(--primaria-texto);
+    padding: 1rem; position: sticky; top: 0; z-index: 1;
+  }
+  header h1 { margin: 0 0 .5rem; font-size: 1.4rem; }
+  .ferramentas { display: flex; gap: .5rem; flex-wrap: wrap; }
+  main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+  button, .botao {
+    font: inherit; font-weight: bold; min-height: 48px; padding: .5rem 1rem;
+    border-radius: 10px; border: 2px solid var(--primaria); cursor: pointer;
+    background: var(--cartao); color: var(--texto); text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  header button { border-color: var(--primaria-texto); background: transparent; color: var(--primaria-texto); }
+  button:focus-visible, .botao:focus-visible { outline: 4px solid #f5b400; outline-offset: 2px; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .75rem; }
+  nav .botao { width: 100%; justify-content: flex-start; }
+  section { display: none; }
+  section.ativa { display: block; }
+  .cartao {
+    background: var(--cartao); border: 2px solid var(--borda);
+    border-radius: 12px; padding: 1rem; margin: 1rem 0;
+  }
+  ol.passos li { margin-bottom: .75rem; }
+  .regra {
+    background: var(--alerta-fundo); color: var(--alerta);
+    border: 3px solid var(--alerta); border-radius: 12px; padding: 1rem; font-weight: bold;
+  }
+  .voltar { margin-top: 1rem; }
+  .opcoes { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1rem 0; }
+  .opcoes button { flex: 1 1 10rem; }
+  .resposta { padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .resposta.certa { background: var(--ok-fundo); color: var(--ok); border: 2px solid var(--ok); }
+  .resposta.errada { background: var(--alerta-fundo); color: var(--alerta); border: 2px solid var(--alerta); }
+  .mensagem {
+    background: #dcf8c6; color: #1a1a1a; border-radius: 10px; padding: .75rem 1rem;
+    font-family: inherit; border-left: 6px solid #25a244;
+  }
+  footer { text-align: center; font-size: .8rem; padding: 2rem 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Conecta Sênior</h1>
+  <div class="ferramentas" role="toolbar" aria-label="Ajustes de leitura">
+    <button type="button" id="maior" aria-label="Aumentar letra">A+</button>
+    <button type="button" id="menor" aria-label="Diminuir letra">A−</button>
+    <button type="button" id="ouvir">🔊 Ouvir</button>
+  </div>
+</header>
+
+<main>
+  <!-- INÍCIO -->
+  <section id="inicio" class="ativa">
+    <p>Olá! Esta cartilha ajuda você a usar o celular com mais <strong>calma e segurança</strong>. Escolha um assunto:</p>
+    <nav aria-label="Assuntos">
+      <ul>
+        <li><a class="botao" href="#facil">📱 Deixar o celular mais fácil</a></li>
+        <li><a class="botao" href="#whatsapp">💬 WhatsApp essencial</a></li>
+        <li><a class="botao" href="#internet">🔎 Internet e notícias falsas</a></li>
+        <li><a class="botao" href="#golpes">🛡️ Como reconhecer golpes</a></li>
+        <li><a class="botao" href="#quiz">❓ Jogo: é golpe ou não?</a></li>
+        <li><a class="botao" href="#servicos">🏛️ gov.br e Meu INSS</a></li>
+        <li><a class="botao" href="#ajuda">☎️ Caí num golpe. E agora?</a></li>
+      </ul>
+    </nav>
+    <div class="regra">Regra de ouro: pediram dinheiro, senha ou código? <br>Desligue, respire e confirme ligando para um número que você já conhece.</div>
+  </section>
+
+  <!-- CELULAR FÁCIL -->
+  <section id="facil">
+    <h2>📱 Deixar o celular mais fácil</h2>
+    <div class="cartao">
+      <h3>Aumentar a letra</h3>
+      <ol class="passos">
+        <li>Abra o aplicativo <strong>Configurações</strong> (ícone de engrenagem ⚙️).</li>
+        <li>Toque em <strong>Tela</strong> (em alguns celulares: <strong>Acessibilidade</strong>).</li>
+        <li>Toque em <strong>Tamanho da fonte</strong> e arraste a bolinha para a direita.</li>
+      </ol>
+    </div>
+    <div class="cartao">
+      <h3>Deixar a tela mais clara</h3>
+      <ol class="passos">
+        <li>Passe o dedo de cima para baixo no topo da tela.</li>
+        <li>Arraste a barra do sol ☀️ para a direita.</li>
+      </ol>
+    </div>
+    <p class="voltar"><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+  </section>
+
+  <!-- WHATSAPP -->
+  <section id="whatsapp">
+    <h2>💬 WhatsApp essencial</h2>
+    <div class="cartao">
+      <h3>Mandar um áudio</h3>
+      <ol class="passos">
+        <li>Abra a conversa com a pessoa.</li>
+        <li>Segure o botão do microfone 🎤 enquanto fala.</li>
+        <li>Solte o dedo para enviar. Arraste para a esquerda para cancelar.</li>
+      </ol>
+    </div>
+    <div class="cartao">
+      <h3>Fazer uma videochamada</h3>
+      <ol class="passos">
+        <li>Abra a conversa com a pessoa.</li>
+        <li>Toque no ícone da câmera 📹 no alto da tela.</li>
+        <li>Para desligar, toque no botão vermelho.</li>
+      </ol>
+    </div>
+    <div class="cartao">
+      <h3>Proteger sua conta (muito importante!)</h3>
+      <ol class="passos">
+        <li>Toque nos três pontinhos ⋮ e depois em <strong>Configurações</strong>.</li>
+        <li>Toque em <strong>Conta</strong> e depois em <strong>Confirmação em duas etapas</strong>.</li>
+        <li>Toque em <strong>Ativar</strong> e crie um PIN de 6 números que você vá lembrar.</li>
+        <li><strong>Nunca</strong> conte esse PIN para ninguém.</li>
+      </ol>
+    </div>
+    <p class="voltar"><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+  </section>
+
+  <!-- INTERNET -->
+  <section id="internet">
+    <h2>🔎 Internet e notícias falsas</h2>
+    <div class="cartao">
+      <h3>Pesquisar falando</h3>
+      <ol class="passos">
+        <li>Abra o Google e toque no microfone 🎤 da barra de pesquisa.</li>
+        <li>Fale o que quer saber, por exemplo: “farmácia aberta agora em João Monlevade”.</li>
+      </ol>
+    </div>
+    <div class="cartao">
+      <h3>Desconfie quando a mensagem…</h3>
+      <ul>
+        <li>pede para “compartilhar com todos” urgente;</li>
+        <li>não diz de onde veio a informação nem a data;</li>
+        <li>usa MUITAS LETRAS MAIÚSCULAS e pontos de exclamação!!!;</li>
+        <li>promete dinheiro fácil ou fala de “benefício liberado”.</li>
+      </ul>
+      <p>Na dúvida, pesquise o assunto no Google e veja se jornais conhecidos também falam dele.</p>
+    </div>
+    <p class="voltar"><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+  </section>
+
+  <!-- GOLPES -->
+  <section id="golpes">
+    <h2>🛡️ Como reconhecer golpes</h2>
+    <div class="cartao">
+      <h3>Falso parente</h3>
+      <p>Alguém diz que é seu filho ou neto, que “trocou de número”, e logo pede dinheiro.</p>
+      <p><strong>O que fazer:</strong> ligue para o número antigo da pessoa, que você já tem salvo.</p>
+    </div>
+    <div class="cartao">
+      <h3>Falso funcionário do banco</h3>
+      <p>Ligam dizendo que há uma compra estranha e pedem senha, código ou que você faça um PIX “de segurança”.</p>
+      <p><strong>O que fazer:</strong> desligue. Ligue você mesmo para o número que está atrás do seu cartão.</p>
+    </div>
+    <div class="cartao">
+      <h3>Link falso</h3>
+      <p>Mensagem diz que seu CPF vai ser bloqueado, que há um prêmio ou uma entrega parada, e manda clicar num link.</p>
+      <p><strong>O que fazer:</strong> não clique. Bancos e órgãos públicos não mandam links pedindo dados.</p>
+    </div>
+    <div class="cartao">
+      <h3>Pedido de código</h3>
+      <p>Alguém diz que mandou um código “por engano” e pede para você repassar.</p>
+      <p><strong>O que fazer:</strong> nunca passe códigos. Com ele, roubam seu WhatsApp.</p>
+    </div>
+    <div class="regra">Desligue, respire e confirme.</div>
+    <p class="voltar"><a class="botao" href="#quiz">Jogar: é golpe ou não? ➡</a></p>
+    <p><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <h2>❓ É golpe ou não?</h2>
+    <p id="quiz-contador" aria-live="polite"></p>
+    <div class="mensagem" id="quiz-situacao"></div>
+    <div class="opcoes">
+      <button type="button" data-resposta="golpe">🚫 É golpe</button>
+      <button type="button" data-resposta="seguro">✅ É seguro</button>
+    </div>
+    <div id="quiz-retorno" class="resposta" hidden aria-live="polite"></div>
+    <p><button type="button" id="quiz-proxima" hidden>Próxima situação ➡</button></p>
+    <p class="voltar"><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <h2>🏛️ gov.br e Meu INSS</h2>
+    <div class="cartao">
+      <ol class="passos">
+        <li>Baixe os aplicativos <strong>somente</strong> pela loja do celular (Play Store ou App Store).</li>
+        <li>Procure por “Meu INSS” e confira se o autor é o governo federal.</li>
+        <li>Entre com sua conta <strong>gov.br</strong> (CPF e senha). A senha é só sua.</li>
+        <li>No Meu INSS você pode ver o extrato do benefício e agendar atendimentos.</li>
+      </ol>
+      <p>O INSS <strong>não liga</strong> pedindo senha nem pede pagamento para liberar benefício.</p>
+    </div>
+    <p class="voltar"><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+  </section>
+
+  <!-- AJUDA -->
+  <section id="ajuda">
+    <h2>☎️ Caí num golpe. E agora?</h2>
+    <div class="cartao">
+      <ol class="passos">
+        <li><strong>Ligue para o seu banco</strong> pelo número atrás do cartão e peça o bloqueio. Se fez PIX, peça o “Mecanismo Especial de Devolução”.</li>
+        <li><strong>Registre um boletim de ocorrência</strong> na delegacia ou pela internet (Delegacia Virtual da Polícia Civil de MG).</li>
+        <li><strong>Avise a família</strong> e os contatos, se o seu WhatsApp foi roubado.</li>
+        <li>Violência ou abuso contra a pessoa idosa: <strong>Disque 100</strong> (gratuito).</li>
+        <li>Emergência: <strong>190</strong> (Polícia Militar).</li>
+      </ol>
+      <p>Cair num golpe não é vergonha. Os golpistas são profissionais. Pedir ajuda rápido aumenta a chance de recuperar o dinheiro.</p>
+    </div>
+    <p class="voltar"><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+  </section>
+</main>
+
+<footer>
+  Projeto de extensão <strong>Conecta Sênior</strong> — UFOP / DECSI, João Monlevade–MG, 2026.<br>
+  Esta página não coleta nenhum dado pessoal.
+</footer>
+
+<script>
+  // Navegação por âncoras: mostra só a seção escolhida
+  function mostrarSecao(id) {
+    id = id || (location.hash || "#inicio").slice(1);
+    var alvo = document.getElementById(id);
+    if (!alvo || alvo.tagName !== "SECTION") alvo = document.getElementById("inicio");
+    document.querySelectorAll("section").forEach(function (s) { s.classList.toggle("ativa", s === alvo); });
+    window.speechSynthesis && speechSynthesis.cancel();
+    window.scrollTo(0, 0);
+    if (alvo.id === "quiz") iniciarQuiz();
+  }
+  window.addEventListener("popstate", function () { mostrarSecao(); });
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    e.preventDefault();
+    var id = link.getAttribute("href").slice(1);
+    try { history.pushState(null, "", "#" + id); } catch (erro) {}
+    mostrarSecao(id);
+  });
+
+  // Tamanho da letra (lembrado neste aparelho, quando possível)
+  var tamanho = 20;
+  try { tamanho = parseInt(localStorage.getItem("cs-tamanho"), 10) || 20; } catch (e) {}
+  function aplicarTamanho() {
+    document.documentElement.style.setProperty("--tamanho", tamanho + "px");
+    try { localStorage.setItem("cs-tamanho", tamanho); } catch (e) {}
+  }
+  document.getElementById("maior").onclick = function () { tamanho = Math.min(tamanho + 2, 34); aplicarTamanho(); };
+  document.getElementById("menor").onclick = function () { tamanho = Math.max(tamanho - 2, 16); aplicarTamanho(); };
+  aplicarTamanho();
+
+  // Leitura em voz alta da seção atual
+  var botaoOuvir = document.getElementById("ouvir");
+  if (!("speechSynthesis" in window)) botaoOuvir.hidden = true;
+  botaoOuvir.onclick = function () {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var texto = document.querySelector("section.ativa").innerText.replace(/[⬅➡]/g, "");
+    var fala = new SpeechSynthesisUtterance(texto);
+    fala.lang = "pt-BR";
+    fala.rate = 0.9;
+    speechSynthesis.speak(fala);
+  };
+
+  // Quiz "É golpe ou não?"
+  var situacoes = [
+    { texto: "“Oi, mãe! Troquei de número, salva esse. Preciso pagar uma conta urgente, faz um PIX pra mim?”", resposta: "golpe",
+      explicacao: "É golpe do falso parente. Ligue para o número antigo da pessoa antes de qualquer coisa." },
+    { texto: "SMS: “Seu CPF será bloqueado hoje. Clique no link para regularizar.”", resposta: "golpe",
+      explicacao: "É golpe. Órgãos públicos não mandam links por SMS. Não clique." },
+    { texto: "Seu neto, que já está salvo nos seus contatos, faz uma videochamada para convidar você para o almoço de domingo.", resposta: "seguro",
+      explicacao: "É seguro. O número é conhecido, você vê a pessoa e ninguém pede dinheiro." },
+    { texto: "Ligação: “Sou do seu banco. Para cancelar uma compra, me informe o código que chegou no seu celular.”", resposta: "golpe",
+      explicacao: "É golpe. O banco nunca pede código, senha ou PIX por telefone. Desligue e ligue para o número do cartão." },
+    { texto: "“Te mandei um código de 6 números por engano. Pode me passar?”", resposta: "golpe",
+      explicacao: "É golpe. Esse código serve para roubar o seu WhatsApp. Nunca repasse." },
+    { texto: "Você mesmo abre o aplicativo Meu INSS, que baixou da loja oficial, para ver o extrato do seu benefício.", resposta: "seguro",
+      explicacao: "É seguro. Foi você quem procurou o serviço, pelo aplicativo oficial." },
+    { texto: "“Parabéns! Você ganhou um prêmio. Pague só a taxa de R$ 49,90 para receber.”", resposta: "golpe",
+      explicacao: "É golpe. Prêmio de verdade não cobra taxa para ser entregue." },
+    { texto: "A farmácia em que você sempre compra manda no WhatsApp: “Seu pedido está pronto para retirar na loja.” Não pede dinheiro nem link.", resposta: "seguro",
+      explicacao: "Provavelmente seguro: é um aviso esperado e não pede nada. Na dúvida, ligue para a loja." }
+  ];
+  var atual = 0, acertos = 0;
+  var elSituacao = document.getElementById("quiz-situacao");
+  var elRetorno = document.getElementById("quiz-retorno");
+  var elContador = document.getElementById("quiz-contador");
+  var elProxima = document.getElementById("quiz-proxima");
+  var botoesResposta = document.querySelectorAll("[data-resposta]");
+
+  function iniciarQuiz() { atual = 0; acertos = 0; mostrarPergunta(); }
+  function mostrarPergunta() {
+    var s = situacoes[atual];
+    elContador.textContent = "Situação " + (atual + 1) + " de " + situacoes.length;
+    elSituacao.textContent = s.texto;
+    elRetorno.hidden = true;
+    elProxima.hidden = true;
+    botoesResposta.forEach(function (b) { b.disabled = false; b.parentElement.hidden = false; });
+  }
+  botoesResposta.forEach(function (b) {
+    b.onclick = function () {
+      var s = situacoes[atual];
+      var certo = b.dataset.resposta === s.resposta;
+      if (certo) acertos++;
+      elRetorno.className = "resposta " + (certo ? "certa" : "errada");
+      elRetorno.textContent = (certo ? "✔ Acertou! " : "✘ Não foi dessa vez. ") + s.explicacao;
+      elRetorno.hidden = false;
+      botoesResposta.forEach(function (x) { x.disabled = true; });
+      elProxima.textContent = atual < situacoes.length - 1 ? "Próxima situação ➡" : "Ver resultado";
+      elProxima.hidden = false;
+      elProxima.focus();
+    };
+  });
+  elProxima.onclick = function () {
+    if (atual >= situacoes.length) { iniciarQuiz(); return; }
+    if (atual < situacoes.length - 1) { atual++; mostrarPergunta(); return; }
+    atual = situacoes.length; // fim do jogo
+    elContador.textContent = "Fim do jogo!";
+    elSituacao.textContent = "Você acertou " + acertos + " de " + situacoes.length + ". " +
+      (acertos >= 6 ? "Muito bem! Você já sabe se proteger." : "Vale a pena ler de novo a parte de golpes.");
+    botoesResposta[0].parentElement.hidden = true;
+    elRetorno.hidden = true;
+    elProxima.textContent = "Jogar de novo";
+  };
+
+  mostrarSecao();
+</script>
+</body>
+</html>

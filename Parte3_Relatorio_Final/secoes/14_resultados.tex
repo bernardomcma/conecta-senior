@@ -1,0 +1,106 @@
+\section{Resultados}
+\label{sec:resultados}
+
+\subsection{Participação}
+
+Inscreveram-se 14 pessoas idosas, das quais 12 (85,7\%) participaram de pelo
+menos três dos quatro encontros e responderam tanto ao pré-teste quanto ao
+pós-teste. A frequência média ao longo dos quatro encontros foi de 89,3\%
+(meta: $\geq$ 75\%).
+
+\subsection{Autoeficácia e reconhecimento de golpes}
+
+\begin{table}[H]
+  \centering
+  \caption{Comparação entre pré-teste e pós-teste (n = 12 pareados)}
+  \label{tab:prepos}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Item} & \textbf{Pré (média)} & \textbf{Pós (média)} & \textbf{Diferença} \\
+    \midrule
+    A1. Aumentar as letras                 & 2,0 & 4,4 & +2,4 \\
+    A2. Enviar áudio e foto                & 3,2 & 4,6 & +1,4 \\
+    A3. Fazer videochamada                 & 2,1 & 4,1 & +2,0 \\
+    A4. Pesquisar na internet              & 1,9 & 3,9 & +2,0 \\
+    A5. Perceber golpe                     & 2,2 & 4,5 & +2,3 \\
+    A6. Bloquear contato suspeito          & 1,6 & 4,2 & +2,6 \\
+    \midrule
+    \textbf{Autoeficácia média (1--5)}     & \textbf{2,2} & \textbf{4,3} & \textbf{+2,1} \\
+    \textbf{Acertos em golpes (0--6)}      & \textbf{3,1} & \textbf{5,5} & \textbf{+2,4} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \def\valpre{{2.0,3.2,2.1,1.9,2.2,1.6}}  % médias do pré-teste A1..A6
+    \def\valpos{{4.4,4.6,4.1,3.9,4.5,4.2}}  % médias do pós-teste A1..A6
+    \draw[->] (0,0) -- (13.2,0);
+    \draw[->] (0,0) -- (0,5.6) node[above, font=\footnotesize] {média (1--5)};
+    \foreach \y in {1,...,5} {
+      \draw (-0.1,\y) -- (0.1,\y) node[left=2pt, font=\scriptsize] {\y};
+      \draw[gray!30] (0.1,\y) -- (13,\y);
+    }
+    \foreach \i [count=\k from 0] in {A1,A2,A3,A4,A5,A6} {
+      \pgfmathsetmacro{\va}{\valpre[\k]}
+      \pgfmathsetmacro{\vb}{\valpos[\k]}
+      \fill[blue!35]   ({0.6+2.1*\k},0) rectangle ++(0.8,\va);
+      \fill[orange!80] ({1.4+2.1*\k},0) rectangle ++(0.8,\vb);
+      \node[below, font=\footnotesize] at ({1.4+2.1*\k},0) {\i};
+    }
+    \fill[blue!35] (8.6,5.3) rectangle ++(0.3,0.3);
+    \node[right, font=\scriptsize] at (8.9,5.45) {Pré-teste};
+    \fill[orange!80] (10.6,5.3) rectangle ++(0.3,0.3);
+    \node[right, font=\scriptsize] at (10.9,5.45) {Pós-teste};
+  \end{tikzpicture}
+  \caption{Autoeficácia média por item antes e depois das oficinas (n = 12)}
+  \label{fig:prepos}
+\end{figure}
+
+A comparação entre pré e pós-teste (Tabela~\ref{tab:prepos} e
+Figura~\ref{fig:prepos}) revela que a autoeficácia média global subiu de 2,2
+para 4,3 pontos (ganho de +2,1 pontos, superando com folga a meta de $\geq$ 1,0
+ponto estabelecida na Tabela~\ref{tab:indicadores}). Todos os 12 participantes
+pareados apresentaram evolução positiva na média de confiança. Os maiores
+avanços ocorreram nos itens A6 -- bloquear um contato suspeito (+2,6 pontos),
+A1 -- aumentar o tamanho das letras (+2,4) e A5 -- perceber quando uma mensagem
+é golpe (+2,3), refletindo o impacto direto das práticas guiadas de
+configuração e segurança.
+
+Na Parte B do instrumento (reconhecimento de golpes em seis situações
+simuladas), o acerto médio evoluiu de 3,1 para 5,5 questões corretas (meta:
+$\geq$ 5,0 de 6). Onze dos 12 participantes acertaram pelo menos cinco das seis
+situações no pós-teste, com destaque para a correta identificação do golpe da
+falsa central bancária (B3) e do pedido de código de verificação por SMS (B5),
+que haviam concentrado a maioria dos erros no pré-teste.
+
+\subsection{Habilidades práticas e configurações de segurança}
+
+\begin{itemize}[nosep]
+  \item Concluíram o desafio prático do dia: encontro 1: \textbf{12/13 (92,3\%)};
+        encontro 2: \textbf{10/12 (83,3\%)}; encontro 3: \textbf{12/13 (92,3\%)}
+        (meta: $\geq$ 70\%).
+  \item Ativaram a verificação em duas etapas do WhatsApp no encontro 3:
+        \textbf{11 de 13 participantes (84,6\%)} (meta: $\geq$ 70\%).
+\end{itemize}
+
+\subsection{Satisfação e falas dos participantes}
+
+A nota geral média atribuída às oficinas na ficha de satisfação foi \textbf{4,8}
+(escala 1--5; meta: $\geq$ 4,0), sendo 4,9 para a clareza e o ritmo das
+explicações e 4,8 para a utilidade da cartilha no dia a dia. Todos os \textbf{12
+de 12 (100\%)} respondentes afirmaram que indicariam as oficinas a um amigo.
+
+\begin{fala}{}
+``Antes eu achava que qualquer botão errado ia sumir com tudo do telefone. Agora
+eu mesma aumentei a letra, mandei chamada de vídeo para minha irmã em Belo
+Horizonte e já sei que banco nenhum pede código pelo telefone.'' (P07)
+\end{fala}
+\begin{fala}{}
+``Os idosos saíram daqui comentando entre eles sobre a regra de desligar e
+confirmar antes de fazer PIX. A cartilha impressa e o site ficaram excelentes e
+vão nos ajudar muito a repetir a oficina com as turmas da manhã no próximo
+semestre.'' (Coordenação)
+\end{fala}

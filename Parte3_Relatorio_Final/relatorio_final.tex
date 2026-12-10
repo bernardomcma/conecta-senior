@@ -1,0 +1,70 @@
+% =====================================================================
+% PARTE 3 -- RELATÓRIO FINAL (40 pontos, com o vídeo pitch) -- 04/12/2026
+% Compilar: pdflatex relatorio_final -> bibtex relatorio_final -> pdflatex x2
+% Demais entregas desta parte: roteiro_pitch.tex, slides_pitch.tex,
+% cartilha_web/ (produto da ação).
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+\input{preambulo}
+\newcommand{\etapa}{3} % 1 = diagnóstico, 2 = proposta, 3 = relatório final
+
+\begin{document}
+
+\capa{Parte 3 -- Relatório Final}{Relatório final de projeto}{Dezembro de 2026}
+
+\section*{Resumo}
+\addcontentsline{toc}{section}{Resumo}
+
+O projeto \nomeprojeto{} realizou uma ação extensionista de inclusão digital
+e segurança on-line para pessoas idosas de João Monlevade--MG, em parceria
+com o \parceiro. A partir de um diagnóstico com entrevista à instituição e
+questionário aplicado a 14 idosos, que apontou baixa autonomia em serviços
+digitais (85,7\% não acessavam o Meu INSS sem ajuda) e alta exposição a fraudes
+(64,3\% já haviam recebido tentativa de golpe), foi planejado e executado um
+ciclo piloto de quatro oficinas presenciais sobre uso do \textit{smartphone},
+informação confiável, prevenção de golpes e serviços públicos digitais, apoiado
+por uma cartilha web acessível desenvolvida pela dupla. A avaliação, por pré e
+pós-teste com 12 participantes pareados, indicou aumento da autoeficácia média
+de 2,2 para 4,3 (escala de 1 a 5) e evolução do acerto médio na identificação
+de golpes de 3,1 para 5,5 (em 6 situações), além de nota média de satisfação de
+4,8 em 5,0. O material impresso, os planos de aula e a cartilha web foram
+entregues à instituição para continuidade.
+
+\noindent\textbf{Palavras-chave:} extensão universitária; inclusão digital;
+pessoa idosa; segurança da informação; pesquisa-ação.
+
+\clearpage
+{\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+% --- Diagnóstico (Parte 1) -----------------------------------------
+\input{secoes/01_introducao}
+\input{secoes/02_justificativa}
+\input{secoes/03_publico}
+\input{secoes/04_objetivos}
+\input{secoes/05_procedimentos_diagnostico}
+\input{secoes/06_evidencias}
+\input{secoes/07_sintese}
+
+% --- Proposta (Parte 2) --------------------------------------------
+\input{secoes/08_fundamentacao}
+\input{secoes/09_metodologia}
+\input{secoes/10_ensino_pesquisa_extensao}
+\input{secoes/11_cronograma_recursos}
+\input{secoes/12_avaliacao_riscos}
+
+% --- Execução e resultados (Parte 3) -------------------------------
+\input{secoes/13_execucao}
+\input{secoes/14_resultados}
+\input{secoes/15_impacto}
+\input{secoes/16_conclusao}
+
+\clearpage
+\bibliography{referencias}
+
+\appendix
+\input{secoes/apendices_diagnostico}
+\input{secoes/apendices_proposta}
+\input{secoes/apendices_final}
+
+\end{document}

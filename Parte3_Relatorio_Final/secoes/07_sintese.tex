@@ -1,0 +1,52 @@
+\section{Síntese do diagnóstico}
+\label{sec:sintese}
+
+A Figura~\ref{fig:arvore} organiza o problema central em uma árvore de
+problemas: as raízes são as causas e os galhos, as consequências, consolidando
+os fatores identificados na literatura e confirmados pelas evidências coletadas
+na Seção~\ref{sec:evidencias}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      node distance=0.9cm and 0.35cm,
+      box/.style={draw, rounded corners, align=center, font=\footnotesize,
+                  text width=3.3cm, minimum height=1.1cm},
+      causa/.style={box, fill=blue!8},
+      efeito/.style={box, fill=orange!12},
+      centro/.style={box, fill=red!15, text width=10.5cm, font=\small\bfseries},
+      seta/.style={-{Latex[length=2mm]}, thick}]
+    \node[centro] (p) {Pessoas idosas da comunidade usam o celular com pouca
+      autonomia e estão expostas a golpes digitais};
+    % Consequências
+    \node[efeito, above=of p, xshift=-3.8cm] (e1) {Dependência de familiares para tarefas simples};
+    \node[efeito, above=of p] (e2) {Perdas financeiras e medo de usar o celular};
+    \node[efeito, above=of p, xshift=3.8cm] (e3) {Dificuldade de acesso a serviços públicos digitais};
+    % Causas
+    \node[causa, below=of p, xshift=-3.8cm] (c1) {Pouca oportunidade de formação adequada ao ritmo do idoso};
+    \node[causa, below=of p] (c2) {Desconhecimento de golpes e de configurações de segurança};
+    \node[causa, below=of p, xshift=3.8cm] (c3) {Interfaces pouco acessíveis e baixa autoconfiança};
+    \foreach \c in {c1,c2,c3} \draw[seta] (\c) -- (p);
+    \foreach \e in {e1,e2,e3} \draw[seta] (p) -- (\e);
+    \node[font=\scriptsize\itshape, above=0.15cm of e2] {Consequências};
+    \node[font=\scriptsize\itshape, below=0.15cm of c2] {Causas};
+  \end{tikzpicture}
+  \caption{Árvore de problemas do diagnóstico}
+  \label{fig:arvore}
+\end{figure}
+
+Em síntese, o diagnóstico indica que 85,7\% dos respondentes não conseguem
+acessar o Meu INSS ou o gov.br sem ajuda, 64,3\% não realizam videochamadas de
+forma autônoma e 64,3\% já receberam ao menos uma tentativa de golpe digital,
+sendo a prevenção a fraudes (85,7\%) e o uso seguro do PIX (71,4\%) os temas
+mais demandados. O \parceiro{} confirma a demanda cotidiana e disponibiliza
+sala com Wi-Fi e TV às terças e quintas-feiras, das 14h às 16h. As causas
+identificadas são, em grande parte,
+de natureza formativa, o que torna uma ação educativa de curta duração
+viável e pertinente para uma disciplina de extensão.
+
+\ifnum\etapa=1
+O próximo passo, a \textbf{Proposta do projeto integrador}, detalhará a
+fundamentação teórica, a metodologia das oficinas e a articulação entre
+ensino, pesquisa e extensão.
+\fi

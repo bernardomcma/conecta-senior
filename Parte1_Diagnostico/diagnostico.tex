@@ -1,0 +1,30 @@
+% =====================================================================
+% PARTE 1 -- DIAGNÓSTICO DO PROBLEMA (20 pontos) -- entrega 16/11/2026
+% Compilar: pdflatex diagnostico -> bibtex diagnostico -> pdflatex x2
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+\input{preambulo}
+\newcommand{\etapa}{1} % 1 = diagnóstico, 2 = proposta, 3 = relatório final
+
+\begin{document}
+
+\capa{Parte 1 -- Diagnóstico do Problema}{Documento de diagnóstico}{Novembro de 2026}
+
+{\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+\input{secoes/01_introducao}
+\input{secoes/02_justificativa}
+\input{secoes/03_publico}
+\input{secoes/04_objetivos}
+\input{secoes/05_procedimentos_diagnostico}
+\input{secoes/06_evidencias}
+\input{secoes/07_sintese}
+
+\clearpage
+\bibliography{referencias}
+
+\appendix
+\input{secoes/apendices_diagnostico}
+
+\end{document}

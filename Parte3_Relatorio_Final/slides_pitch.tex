@@ -1,0 +1,116 @@
+% =====================================================================
+% PARTE 3 -- SLIDES DE APOIO AO VÍDEO PITCH (16:9)
+% Compilar: pdflatex slides_pitch (ou tectonic -X compile slides_pitch.tex)
+% Exporte cada página como imagem (ou grave a tela em modo apresentação).
+% =====================================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[brazil]{babel}
+\usepackage{tikz}
+\usetheme{default}
+\usecolortheme{beaver}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\newcommand{\nomeprojeto}{Conecta Sênior}
+\newcommand{\nomealuno}{Bernardo Martins da Costa Silva \and Túlio de Paula Santos Dias}
+\newcommand{\parceiro}{Centro de Convivência Espaço Bem Viver}
+
+\title{\nomeprojeto}
+\subtitle{Inclusão digital e segurança on-line para pessoas idosas em João Monlevade--MG}
+\author{\nomealuno}
+\institute{UFOP / DECSI -- CSI990 Projeto Integrador I}
+\date{Dezembro de 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{O problema}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+      \textbf{Contexto geral}
+      \begin{itemize}
+        \item 22,2 milhões de brasileiros com 65+ anos (10,9\%) -- IBGE, Censo 2022
+        \item João Monlevade: 19,2\% com 60+ anos (15,4 mil pessoas)
+        \item Idosos: faixa que menos usa a internet e alvo preferencial de golpes
+      \end{itemize}
+    \column{0.5\textwidth}
+      \textbf{Diagnóstico no \parceiro}
+      \begin{itemize}
+        \item \textbf{14} idosos ouvidos no diagnóstico
+        \item \textbf{64,3\%} já receberam tentativa de golpe
+        \item \textbf{64,3\%} não fazem videochamada sozinhos
+        \item \textbf{85,7\%} não acessam o Meu INSS sem ajuda
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A ação: 4 oficinas práticas + Cartilha Web}
+  \begin{enumerate}
+    \item \textbf{24/11:} Meu celular mais fácil (letra/brilho) e WhatsApp essencial
+    \item \textbf{25/11:} Internet por voz e como identificar informação confiável
+    \item \textbf{26/11:} Golpes digitais, verificação em 2 etapas e quiz interativo
+    \item \textbf{01/12:} Serviços digitais (gov.br, Meu INSS) e encerramento
+  \end{enumerate}
+  \vspace{0.3cm}
+  \begin{block}{Regra de ouro}
+    \centering\Large Desligue, respire e confirme.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Resultados (n = 12 concluintes pareados)}
+  \centering
+  \begin{tikzpicture}[scale=0.85, transform shape]
+    \def\autopre{2.2}\def\autopos{4.3}   % autoeficácia média (1-5)
+    \def\golpre{3.1}\def\golpos{5.5}     % acertos em golpes (0-6)
+    \draw[->] (0,0) -- (9.5,0);
+    \fill[blue!35]   (0.8,0) rectangle ++(1.2,{\autopre*0.75});
+    \node[above, font=\small\bfseries] at (1.4,{\autopre*0.75}) {2,2};
+    \fill[orange!80] (2.1,0) rectangle ++(1.2,{\autopos*0.75});
+    \node[above, font=\small\bfseries] at (2.7,{\autopos*0.75}) {4,3};
+
+    \fill[blue!35]   (5.2,0) rectangle ++(1.2,{\golpre*0.62});
+    \node[above, font=\small\bfseries] at (5.8,{\golpre*0.62}) {3,1};
+    \fill[orange!80] (6.5,0) rectangle ++(1.2,{\golpos*0.62});
+    \node[above, font=\small\bfseries] at (7.1,{\golpos*0.62}) {5,5};
+
+    \node[below, font=\small] at (2.05,-0.05) {Confiança (1--5)};
+    \node[below, font=\small] at (6.45,-0.05) {Golpes reconhecidos (0--6)};
+    \fill[blue!35] (1.8,3.9) rectangle ++(0.3,0.3); \node[right] at (2.15,4.05) {\small Pré-teste};
+    \fill[orange!80] (4.5,3.9) rectangle ++(0.3,0.3); \node[right] at (4.85,4.05) {\small Pós-teste};
+  \end{tikzpicture}
+
+  \vspace{0.2cm}
+  {\footnotesize\itshape ``Agora eu mesma aumentei a letra, mandei chamada de vídeo para minha irmã e já sei que banco nenhum pede código pelo telefone.'' (P07) --- Satisfação média: \textbf{4,8 / 5,0}}
+\end{frame}
+
+\begin{frame}{Ensino, pesquisa e extensão}
+  \begin{columns}[T]
+    \column{0.33\textwidth}
+      \textbf{Ensino}\\ IHC, acessibilidade (WCAG 2.2), segurança da informação e desenvolvimento web
+    \column{0.33\textwidth}
+      \textbf{Pesquisa}\\ Pesquisa-ação; avaliação pareada pré e pós-teste; diário de campo e testes de usabilidade
+    \column{0.33\textwidth}
+      \textbf{Extensão}\\ Demanda real no \parceiro, construção dialógica e entrega de 20 cartilhas impressas + cartilha web
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \centering
+  {\Huge \nomeprojeto}\\[0.4cm]
+  {\Large Inclusão digital é também proteção.}\\[0.6cm]
+  Cartilha web: \texttt{https://bernardomcma.github.io/conecta-senior/}\\[0.3cm]
+  Bernardo Martins da Costa Silva e Túlio de Paula Santos Dias -- UFOP/DECSI
+\end{frame}
+
+\end{document}

@@ -1,0 +1,105 @@
+\section{Metodologia da ação extensionista}
+\label{sec:metodologia}
+
+\subsection{Visão geral}
+
+A ação segue o ciclo da pesquisa-ação \cite{thiollent2011}, organizado em
+quatro fases (Figura~\ref{fig:ciclo}). A fase exploratória corresponde ao
+diagnóstico já realizado; as demais são descritas a seguir.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      fase/.style={draw, circle, minimum size=2.7cm, align=center,
+                   font=\footnotesize, fill=blue!7},
+      seta/.style={-{Latex[length=2.5mm]}, thick, bend left=25}]
+    \node[fase] (a) at (90:3)  {\textbf{1. Diagnóstico}\\entrevista,\\questionário};
+    \node[fase] (b) at (0:3.6) {\textbf{2. Planejamento}\\plano de aula,\\material};
+    \node[fase] (c) at (270:3) {\textbf{3. Ação}\\4 oficinas\\presenciais};
+    \node[fase] (d) at (180:3.6){\textbf{4. Avaliação}\\pré/pós-teste,\\devolutiva};
+    \draw[seta] (a) to (b);
+    \draw[seta] (b) to (c);
+    \draw[seta] (c) to (d);
+    \draw[seta] (d) to (a);
+    \node[align=center, font=\scriptsize\itshape] at (0,0)
+      {reflexão a cada\\encontro ajusta\\o seguinte};
+  \end{tikzpicture}
+  \caption{Ciclo de pesquisa-ação adotado no projeto}
+  \label{fig:ciclo}
+\end{figure}
+
+\subsection{Planejamento}
+
+Com base nos temas prioritários do diagnóstico, a dupla elabora:
+\begin{itemize}[nosep]
+  \item o \textbf{plano dos encontros} (Tabela~\ref{tab:encontros} e
+        Apêndice~\ref{ap:planoaula});
+  \item o \textbf{material de apoio digital}: uma cartilha web acessível,
+        que funciona no navegador do celular sem instalação, com tutoriais
+        passo a passo e o quiz ``É golpe ou não?'', baseado em situações
+        simuladas (nenhum dado real é coletado);
+  \item uma \textbf{cartilha impressa} em fonte grande, com os passos
+        principais de cada encontro, para quem prefere o papel;
+  \item os \textbf{instrumentos de avaliação}: pré-teste e pós-teste
+        (Apêndice~\ref{ap:prepos}) e ficha de satisfação
+        (Apêndice~\ref{ap:satisfacao}).
+\end{itemize}
+O planejamento é apresentado à instituição parceira para validação antes do
+primeiro encontro, e a anuência é registrada (Apêndice~\ref{ap:anuencia}).
+
+\subsection{Ação: ciclo piloto de oficinas}
+
+Considerando o calendário da disciplina (relatório final em 04/12/2026), a
+ação será executada como um \textbf{ciclo piloto de quatro encontros de duas
+horas}, entre 24/11 e 01/12/2026, na sede do \parceiro. Cada encontro tem a
+mesma estrutura: acolhida e retomada (15 min); demonstração de um tema no
+projetor ou TV, com o celular espelhado (20 min); prática guiada no aparelho
+de cada participante, com apoio individual (60 min); desafio do dia com
+situações do cotidiano (15 min); roda de conversa e registro de dúvidas para
+o próximo encontro (10 min).
+
+\begin{table}[H]
+  \centering
+  \caption{Conteúdo previsto para o ciclo piloto}
+  \label{tab:encontros}
+  \small
+  \begin{tabularx}{\textwidth}{c>{\raggedright}p{2.3cm}>{\raggedright}p{3.3cm}X}
+    \toprule
+    \textbf{Enc.} & \textbf{Data} & \textbf{Tema} & \textbf{Habilidades praticadas} \\
+    \midrule
+    1 & Ter, 24/11/2026 & Meu celular mais fácil e WhatsApp essencial &
+      Pré-teste; aumentar fonte e brilho; salvar contato; mandar texto, áudio e foto; fazer videochamada. \\
+    2 & Qua, 25/11/2026 & Internet e informação confiável &
+      Pesquisar no Google por voz; abrir e fechar abas; identificar notícia falsa; checar em sites de verificação. \\
+    3 & Qui, 26/11/2026 & Golpes: como reconhecer e se proteger &
+      Golpe do falso parente, falso funcionário de banco, link falso e PIX; ativar a verificação em duas etapas do WhatsApp; bloquear e denunciar contato; quiz ``É golpe ou não?''. \\
+    4 & Ter, 01/12/2026 & Serviços digitais e encerramento &
+      Conta gov.br e aplicativo Meu INSS (demonstração, sem uso de senha do participante pelo monitor); revisão geral; pós-teste; ficha de satisfação; entrega de certificado simbólico. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Regras de segurança das oficinas.} Monitores nunca digitam senhas,
+nunca pedem códigos e nunca acessam aplicativos de banco dos participantes;
+quando for necessário demonstrar o uso de um serviço com login, isso é feito
+no aparelho de um dos autores, com conta de demonstração. Essa regra é dita em voz
+alta no início de cada encontro, porque também é um conteúdo do curso.
+
+\subsection{Avaliação}
+
+A avaliação combina indicadores quantitativos e qualitativos
+(Seção~\ref{sec:avaliacao}). Ao final de cada encontro, a dupla registra em
+um diário de campo o que funcionou, as dúvidas mais frequentes e os
+ajustes para o encontro seguinte, cumprindo o caráter cíclico da
+pesquisa-ação. Encerrado o ciclo, os resultados são apresentados à
+instituição parceira em uma devolutiva, e o material é entregue para
+continuidade.
+
+\subsection{Continuidade}
+
+O piloto valida o formato. A proposta completa, a ser oferecida em
+continuidade (por exemplo, em Projeto Integrador II ou como projeto de
+extensão registrado na Pró-Reitoria de Extensão da UFOP), amplia o ciclo para
+oito encontros, incluindo módulos de aplicativos de saúde, bancos digitais e
+fotos e memórias, e prevê a formação de idosos ``multiplicadores'' que
+auxiliem as turmas seguintes.

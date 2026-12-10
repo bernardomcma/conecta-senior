@@ -1,0 +1,52 @@
+% =====================================================================
+% PARTE 2 -- PROPOSTA DO PROJETO INTEGRADOR (20 pontos) -- entrega 23/11/2026
+% Continuação do diagnóstico + fundamentação, metodologia e
+% caracterização de ensino, pesquisa e extensão.
+% Compilar: pdflatex proposta -> bibtex proposta -> pdflatex x2
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+\input{preambulo}
+\newcommand{\etapa}{2} % 1 = diagnóstico, 2 = proposta, 3 = relatório final
+
+\begin{document}
+
+\capa{Parte 2 -- Proposta do Projeto Integrador}{Proposta de projeto}{Novembro de 2026}
+
+{\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+% --- Diagnóstico (Parte 1, revisado) -------------------------------
+\input{secoes/01_introducao}
+\input{secoes/02_justificativa}
+\input{secoes/03_publico}
+\input{secoes/04_objetivos}
+\input{secoes/05_procedimentos_diagnostico}
+\input{secoes/06_evidencias}
+\input{secoes/07_sintese}
+
+% --- Proposta (Parte 2) --------------------------------------------
+\input{secoes/08_fundamentacao}
+\input{secoes/09_metodologia}
+\input{secoes/10_ensino_pesquisa_extensao}
+\input{secoes/11_cronograma_recursos}
+\input{secoes/12_avaliacao_riscos}
+
+\section{Considerações sobre a proposta}
+
+A proposta responde diretamente às causas identificadas no diagnóstico
+(Figura~\ref{fig:arvore}): a falta de formação adequada ao ritmo do idoso é
+enfrentada com oficinas pequenas, práticas e com monitoria individual; o
+desconhecimento de golpes, com um encontro dedicado e com o quiz da cartilha
+web; e a baixa autoconfiança, com repetição, material de consulta e
+valorização das conquistas de cada participante. Os indicadores da
+Tabela~\ref{tab:indicadores} permitirão verificar, no relatório final, se a
+ação produziu o efeito esperado.
+
+\clearpage
+\bibliography{referencias}
+
+\appendix
+\input{secoes/apendices_diagnostico}
+\input{secoes/apendices_proposta}
+
+\end{document}

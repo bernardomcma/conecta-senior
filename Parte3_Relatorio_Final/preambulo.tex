@@ -1,0 +1,116 @@
+% =====================================================================
+% Preâmbulo comum às três entregas do projeto Conecta Sênior
+% CSI990 - Projeto Integrador I - DECSI/UFOP - 2026/2
+% =====================================================================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec} % XeLaTeX/LuaLaTeX (ex.: Tectonic)
+\fi
+\usepackage[brazil]{babel}
+\usepackage[a4paper,top=3cm,left=3cm,right=2cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc,fit}
+\usepackage{pgfgantt}
+\usepackage{fancyhdr}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[alf]{abntex2cite}
+
+\onehalfspacing
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.2cm}
+\graphicspath{{figuras/}}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\appendixname}{Apêndice}
+
+% ---------------------------------------------------------------------
+% DADOS DO PROJETO -- edite aqui uma única vez em cada pasta
+% ---------------------------------------------------------------------
+\newcommand{\nomeprojeto}{Conecta Sênior}
+\newcommand{\tituloprojeto}{Conecta Sênior: inclusão digital e segurança on-line para pessoas idosas em João Monlevade--MG}
+\newcommand{\autorum}{Bernardo Martins da Costa Silva}
+\newcommand{\matum}{24.1.8110}
+\newcommand{\autordois}{Túlio de Paula Santos Dias}
+\newcommand{\matdois}{25.2.8031}
+\newcommand{\nomealuno}{\autorum{} e \autordois}
+\newcommand{\professor}{Prof. Dr. George Henrique Godim da Fonseca}
+\newcommand{\parceiro}{Centro de Convivência Espaço Bem Viver}
+\newcommand{\responsavelparceiro}{Márcia Regina Almeida, coordenadora do espaço}
+
+% ---------------------------------------------------------------------
+% MARCADORES DE CONTEÚDO A PREENCHER
+% Tudo que aparece em vermelho depende de dados reais de campo
+% e deve ser substituído antes da entrega.
+% ---------------------------------------------------------------------
+\newcommand{\pendente}[1]{\textcolor{red!75!black}{\textbf{[}#1\textbf{]}}}
+\newcommand{\preencher}[1]{\textcolor{red!75!black}{\textbf{[PREENCHER:} #1\textbf{]}}}
+\newcommand{\evidencia}[2]{%
+  \begin{figure}[H]
+    \centering
+    \fcolorbox{red!75!black}{red!4}{%
+      \parbox[c][4.5cm][c]{0.85\textwidth}{\centering\small
+        \textcolor{red!75!black}{\textbf{INSERIR EVIDÊNCIA}}\\[0.3cm]#1}}
+    \caption{#2}
+  \end{figure}}
+
+% Elementos dos formulários dos apêndices
+\newcommand{\caixa}{$\square$\ }
+\newcommand{\linha}{\leavevmode\hrulefill\par\vspace{0.3cm}}
+
+% Caixa de destaque para citações de participantes
+\newenvironment{fala}[1]{%
+  \begin{quote}\itshape}{\end{quote}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \nomeprojeto{} -- CSI990}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Capa padronizada: \capa{Tipo do documento}{Tipo (frase)}{Data}
+\newcommand{\capa}[3]{%
+  \begin{titlepage}
+    \singlespacing
+    \centering
+    {\large UNIVERSIDADE FEDERAL DE OURO PRETO\\
+     Instituto de Ciências Exatas e Aplicadas\\
+     Departamento de Computação e Sistemas (DECSI)\\[0.25cm]}
+    {\normalsize CSI990 -- Projeto Integrador I -- 2026/2\par}
+    \vspace{1.8cm}
+    {\large\autorum\\Matrícula: \matum\\[0.35cm]
+     \autordois\\Matrícula: \matdois\par}
+    \vspace{1.8cm}
+    {\LARGE\bfseries \tituloprojeto\par}
+    \vspace{0.8cm}
+    {\Large #1\par}
+    \vfill
+    \begin{flushright}
+      \begin{minipage}{0.58\textwidth}
+        \small #2 apresentado à disciplina CSI990 -- Projeto Integrador I,
+        do curso de Sistemas de Informação da UFOP.\\[0.25cm]
+        Professor: \professor.\\
+        Instituição parceira: \parceiro.
+      \end{minipage}
+    \end{flushright}
+    \vspace{1.2cm}
+    {\large João Monlevade -- MG\\ #3\par}
+  \end{titlepage}}

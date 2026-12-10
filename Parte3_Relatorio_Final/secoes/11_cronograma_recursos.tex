@@ -1,0 +1,62 @@
+\section{Cronograma e recursos}
+\label{sec:cronograma}
+
+\subsection{Cronograma}
+
+\begin{figure}[H]
+  \centering
+  \small
+  \begin{ganttchart}[
+      hgrid, vgrid={dotted},
+      x unit=0.2cm, y unit chart=0.6cm,
+      time slot format=isodate,
+      bar/.append style={fill=blue!40},
+      milestone/.append style={fill=red!70},
+      bar label font=\footnotesize,
+      milestone label font=\footnotesize\bfseries,
+      title label font=\scriptsize]{2026-10-19}{2026-12-06}
+    \gantttitle{out.}{13} \gantttitle{novembro}{30} \gantttitle{dez.}{6} \\
+    \ganttbar{Contato com a instituição}{2026-10-19}{2026-10-30} \\
+    \ganttbar{Entrevista e questionário}{2026-10-26}{2026-11-10} \\
+    \ganttbar{Análise do diagnóstico}{2026-11-06}{2026-11-14} \\
+    \ganttmilestone{Entrega Parte 1}{2026-11-16} \\
+    \ganttbar{Planejamento e material}{2026-11-12}{2026-11-22} \\
+    \ganttmilestone{Entrega Parte 2}{2026-11-23} \\
+    \ganttbar{Oficinas (4 encontros)}{2026-11-24}{2026-12-01} \\
+    \ganttbar{Análise, relatório e vídeo}{2026-11-27}{2026-12-03} \\
+    \ganttmilestone{Entrega Parte 3}{2026-12-04}
+  \end{ganttchart}
+  \caption{Cronograma do projeto (2026)}
+  \label{fig:gantt}
+\end{figure}
+
+\subsection{Recursos necessários}
+
+\begin{table}[H]
+  \centering
+  \caption{Recursos e origem}
+  \label{tab:recursos}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright}p{5.5cm}>{\raggedright}p{3.5cm}X}
+    \toprule
+    \textbf{Recurso} & \textbf{Origem} & \textbf{Custo estimado} \\
+    \midrule
+    Sala com mesas e tomadas & Instituição parceira & Sem custo \\
+    TV ou projetor e cabo/adaptador para espelhar o celular & Instituição parceira ou dupla & Sem custo \\
+    Rede Wi-Fi (ou roteamento do celular de um dos autores) & Instituição parceira & Sem custo \\
+    Impressão de cartilhas (15 un.), termos e questionários & Dupla & R\$ 45,00 (estimado) \\
+    Hospedagem da cartilha web (GitHub Pages) & Gratuito & Sem custo \\
+    Transporte da dupla até a instituição & Dupla & R\$ 60,00 (estimado) \\
+    Monitores voluntários (1 para cada 3--4 idosos) & Colegas de curso & Sem custo \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Viabilidade}
+
+A proposta é viável porque: (i) utiliza o celular que os próprios
+participantes já possuem, dispensando compra de equipamentos; (ii) os custos
+se limitam a impressões e transporte; (iii) a instituição parceira já reúne o
+público-alvo em horários regulares; (iv) o ciclo piloto cabe no calendário da
+disciplina; e (v) o material de apoio é estático, hospedado gratuitamente e
+não armazena dados, o que elimina custos de manutenção e riscos de vazamento.
