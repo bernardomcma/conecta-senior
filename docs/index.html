@@ -3,365 +3,1550 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conecta Sênior</title>
-<meta name="description" content="Cartilha de uso do celular e prevenção de golpes para pessoas idosas. Projeto de extensão UFOP.">
+<title>Conecta Sênior — Guia Fácil do Celular</title>
+<meta name="description" content="Cartilha simples e acessível de uso do celular e prevenção de golpes para pessoas idosas. Projeto de extensão UFOP.">
 <style>
   :root {
-    --fundo: #fffdf7;
-    --texto: #1a1a1a;
-    --primaria: #0b4f8a;
+    --fundo: #f7f4ec;
+    --superficie: #ffffff;
+    --superficie-suave: #f1f5f9;
+    --texto: #141c24;
+    --texto-suave: #3d4a57;
+    --primaria: #0f4c81;
+    --primaria-escura: #09355c;
+    --primaria-clara: #e6f0fa;
     --primaria-texto: #ffffff;
-    --cartao: #ffffff;
-    --borda: #c9c2b0;
-    --alerta: #8a1c0b;
-    --alerta-fundo: #fdecea;
-    --ok: #135e2b;
-    --ok-fundo: #e6f4ea;
+    --borda: #cbd5e1;
+    --sombra: 0 4px 14px rgba(15, 23, 42, 0.08);
+    --sombra-hover: 0 8px 22px rgba(15, 76, 129, 0.16);
+
+    --perigo: #9f1239;
+    --perigo-fundo: #fff1f2;
+    --perigo-borda: #e11d48;
+
+    --sucesso: #14532d;
+    --sucesso-fundo: #ecfdf5;
+    --sucesso-borda: #16a34a;
+
+    --aviso: #7c2d12;
+    --aviso-fundo: #fffbeb;
+    --aviso-borda: #d97706;
+
+    --foco: #f59e0b;
     --tamanho: 20px;
+    --raio: 16px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --fundo: #121212; --texto: #f2f2f2; --primaria: #8cc4ff; --primaria-texto: #0a0a0a;
-      --cartao: #1e1e1e; --borda: #555; --alerta: #ffb4a8; --alerta-fundo: #3a1712;
-      --ok: #9be3ad; --ok-fundo: #11301b;
-    }
+
+  /* Modo Alto Contraste explícito (ativado pelo botão) */
+  :root[data-contraste="alto"] {
+    --fundo: #000000;
+    --superficie: #111111;
+    --superficie-suave: #1c1c1c;
+    --texto: #ffffff;
+    --texto-suave: #f1f5f9;
+    --primaria: #ffd60a;
+    --primaria-escura: #ffea70;
+    --primaria-clara: #262626;
+    --primaria-texto: #000000;
+    --borda: #ffffff;
+    --sombra: none;
+    --sombra-hover: none;
+
+    --perigo: #ff8fa3;
+    --perigo-fundo: #2b0710;
+    --perigo-borda: #ff4d6d;
+
+    --sucesso: #80ed99;
+    --sucesso-fundo: #052e16;
+    --sucesso-borda: #4ade80;
+
+    --aviso: #fde047;
+    --aviso-fundo: #292004;
+    --aviso-borda: #facc15;
   }
+
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { font-size: var(--tamanho); }
+  html {
+    font-size: var(--tamanho);
+    scroll-behavior: smooth;
+  }
   body {
-    margin: 0; background: var(--fundo); color: var(--texto);
-    font-family: Verdana, "Segoe UI", Roboto, sans-serif; line-height: 1.6;
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
+
+  /* Pular para o conteúdo (acessibilidade teclado/leitor de tela) */
+  .pular {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--foco);
+    color: #000;
+    padding: .75rem 1.25rem;
+    font-weight: 700;
+    z-index: 100;
+  }
+  .pular:focus { left: 1rem; top: 1rem; border-radius: 10px; }
+
+  /* Cabeçalho fixo com barra de acessibilidade clara */
   header {
-    background: var(--primaria); color: var(--primaria-texto);
-    padding: 1rem; position: sticky; top: 0; z-index: 1;
+    background: var(--primaria);
+    color: var(--primaria-texto);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
   }
-  header h1 { margin: 0 0 .5rem; font-size: 1.4rem; }
-  .ferramentas { display: flex; gap: .5rem; flex-wrap: wrap; }
-  main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
-  button, .botao {
-    font: inherit; font-weight: bold; min-height: 48px; padding: .5rem 1rem;
-    border-radius: 10px; border: 2px solid var(--primaria); cursor: pointer;
-    background: var(--cartao); color: var(--texto); text-decoration: none;
-    display: inline-flex; align-items: center; justify-content: center;
+  .topo-interno {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: .85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
   }
-  header button { border-color: var(--primaria-texto); background: transparent; color: var(--primaria-texto); }
-  button:focus-visible, .botao:focus-visible { outline: 4px solid #f5b400; outline-offset: 2px; }
-  nav ul { list-style: none; padding: 0; display: grid; gap: .75rem; }
-  nav .botao { width: 100%; justify-content: flex-start; }
-  section { display: none; }
-  section.ativa { display: block; }
-  .cartao {
-    background: var(--cartao); border: 2px solid var(--borda);
-    border-radius: 12px; padding: 1rem; margin: 1rem 0;
+  .marca-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    flex-wrap: wrap;
   }
-  ol.passos li { margin-bottom: .75rem; }
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: var(--primaria-texto);
+    text-decoration: none;
+  }
+  .marca-icone {
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  :root[data-contraste="alto"] .marca-icone {
+    background: #000;
+    color: #ffd60a;
+    border: 2px solid #000;
+  }
+  .marca h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .marca-sub {
+    display: block;
+    font-size: .78rem;
+    font-weight: 500;
+    opacity: .92;
+  }
+
+  .ferramentas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .5rem;
+  }
+  @media (max-width: 640px) {
+    .ferramentas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .btn-tool {
+    font: inherit;
+    font-size: .84rem;
+    font-weight: 700;
+    min-height: 48px;
+    padding: .45rem .65rem;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--primaria-texto);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    transition: background .15s ease, transform .1s ease;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .btn-tool:hover { background: rgba(255, 255, 255, 0.26); }
+  .btn-tool:active { transform: scale(0.98); }
+  .btn-tool.ativo {
+    background: var(--foco);
+    color: #000000;
+    border-color: #000000;
+  }
+  :root[data-contraste="alto"] .btn-tool {
+    border-color: #000000;
+    background: #000000;
+    color: #ffd60a;
+  }
+  :root[data-contraste="alto"] .btn-tool.ativo {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  button:focus-visible, a:focus-visible {
+    outline: 4px solid var(--foco);
+    outline-offset: 3px;
+  }
+
+  /* Aviso discreto ao mudar tamanho da letra */
+  .aviso-status {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #ffffff;
+    padding: .6rem 1.1rem;
+    border-radius: 999px;
+    font-size: .88rem;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    z-index: 50;
+    border: 2px solid var(--foco);
+  }
+
+  /* Conteúdo principal */
+  main {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 2.5rem;
+  }
+  section { display: none; scroll-margin-top: 9rem; }
+  section.ativa { display: block; animation: surgir .2s ease; }
+  @keyframes surgir {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Botões gerais */
+  .botao, button.primario, button.secundario {
+    font: inherit;
+    font-weight: 700;
+    min-height: 54px;
+    padding: .75rem 1.2rem;
+    border-radius: 14px;
+    border: 2px solid var(--primaria);
+    cursor: pointer;
+    background: var(--primaria);
+    color: var(--primaria-texto);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    transition: background .15s ease, transform .1s ease, box-shadow .15s ease;
+    line-height: 1.25;
+  }
+  .botao:hover, button.primario:hover {
+    background: var(--primaria-escura);
+    box-shadow: var(--sombra-hover);
+  }
+  .botao:active, button.primario:active { transform: scale(0.99); }
+
+  .botao.secundario, button.secundario {
+    background: var(--superficie);
+    color: var(--primaria);
+    border: 2px solid var(--primaria);
+  }
+  .botao.secundario:hover, button.secundario:hover {
+    background: var(--primaria-clara);
+  }
+  :root[data-contraste="alto"] .botao.secundario,
+  :root[data-contraste="alto"] button.secundario {
+    color: #ffd60a;
+    border-color: #ffd60a;
+  }
+
+  /* Barra de volta no topo de cada assunto */
+  .barra-volta {
+    margin-bottom: 1rem;
+  }
+  .barra-volta .botao {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: .96rem;
+  }
+
+  /* Hero da tela inicial */
+  .boas-vindas {
+    background: var(--superficie);
+    border: 2px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--sombra);
+    margin-bottom: 1.15rem;
+  }
+  .boas-vindas h2 {
+    margin: 0 0 .4rem;
+    font-size: 1.45rem;
+    color: var(--primaria);
+    line-height: 1.25;
+  }
+  .boas-vindas p {
+    margin: 0;
+    color: var(--texto-suave);
+  }
+  .selo-privacidade {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin-top: .8rem;
+    padding: .35rem .75rem;
+    border-radius: 999px;
+    background: var(--sucesso-fundo);
+    color: var(--sucesso);
+    border: 1.5px solid var(--sucesso-borda);
+    font-size: .82rem;
+    font-weight: 700;
+  }
+
+  /* Regra de ouro destacada */
   .regra {
-    background: var(--alerta-fundo); color: var(--alerta);
-    border: 3px solid var(--alerta); border-radius: 12px; padding: 1rem; font-weight: bold;
+    background: var(--aviso-fundo);
+    color: var(--aviso);
+    border: 3px solid var(--aviso-borda);
+    border-radius: var(--raio);
+    padding: 1.15rem 1.25rem;
+    margin: 1.15rem 0 1.4rem;
+    box-shadow: var(--sombra);
   }
-  .voltar { margin-top: 1rem; }
-  .opcoes { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1rem 0; }
-  .opcoes button { flex: 1 1 10rem; }
-  .resposta { padding: 1rem; border-radius: 10px; margin-top: 1rem; }
-  .resposta.certa { background: var(--ok-fundo); color: var(--ok); border: 2px solid var(--ok); }
-  .resposta.errada { background: var(--alerta-fundo); color: var(--alerta); border: 2px solid var(--alerta); }
-  .mensagem {
-    background: #dcf8c6; color: #1a1a1a; border-radius: 10px; padding: .75rem 1rem;
-    font-family: inherit; border-left: 6px solid #25a244;
+  .regra-titulo {
+    font-size: .88rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 800;
+    margin: 0 0 .35rem;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
   }
-  footer { text-align: center; font-size: .8rem; padding: 2rem 1rem; }
+  .regra-frase {
+    font-size: 1.18rem;
+    font-weight: 800;
+    margin: 0 0 .5rem;
+    line-height: 1.35;
+  }
+  .regra-passos {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-top: .65rem;
+  }
+  .regra-pill {
+    background: var(--superficie);
+    color: var(--aviso);
+    border: 2px solid var(--aviso-borda);
+    border-radius: 999px;
+    padding: .3rem .8rem;
+    font-weight: 800;
+    font-size: .92rem;
+  }
+
+  /* Grade de assuntos na tela inicial */
+  .titulo-grade {
+    margin: 0 0 .75rem;
+    font-size: 1.12rem;
+    color: var(--texto);
+  }
+  .menu-grade {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem;
+  }
+  @media (max-width: 680px) {
+    .menu-grade {
+      grid-template-columns: 1fr;
+    }
+  }
+  .card-menu {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    background: var(--superficie);
+    color: var(--texto);
+    text-decoration: none;
+    border: 2px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 1rem 1.05rem;
+    min-height: 92px;
+    box-shadow: var(--sombra);
+    transition: border-color .15s ease, transform .12s ease, box-shadow .15s ease;
+  }
+  .card-menu:hover {
+    border-color: var(--primaria);
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-hover);
+  }
+  .card-menu:active { transform: translateY(0); }
+  .card-icone {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 14px;
+    background: var(--primaria-clara);
+    color: var(--primaria);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-texto {
+    flex: 1;
+    min-width: 0;
+  }
+  .card-titulo {
+    display: block;
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    margin-bottom: .2rem;
+  }
+  .card-desc {
+    display: block;
+    font-size: .86rem;
+    color: var(--texto-suave);
+    line-height: 1.35;
+  }
+  .card-seta {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primaria);
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  /* Destaque para o card do Quiz */
+  .card-menu.destaque-quiz {
+    border-color: var(--primaria);
+    background: var(--primaria-clara);
+    grid-column: span 2;
+  }
+  @media (max-width: 680px) {
+    .card-menu.destaque-quiz { grid-column: span 1; }
+  }
+  .card-menu.destaque-quiz .card-icone {
+    background: var(--primaria);
+    color: var(--primaria-texto);
+  }
+  .etiqueta {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    background: var(--primaria);
+    color: var(--primaria-texto);
+    margin-bottom: .3rem;
+  }
+
+  /* Destaque para emergência ("Caí num golpe") */
+  .card-menu.destaque-ajuda {
+    border-color: var(--perigo-borda);
+    background: var(--perigo-fundo);
+  }
+  .card-menu.destaque-ajuda .card-icone {
+    background: var(--perigo);
+    color: #ffffff;
+  }
+  .card-menu.destaque-ajuda .card-titulo,
+  .card-menu.destaque-ajuda .card-seta {
+    color: var(--perigo);
+  }
+
+  /* Cabeçalho de seção interna */
+  .secao-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin: .25rem 0 1.1rem;
+  }
+  .secao-cabecalho h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--primaria);
+  }
+
+  /* Cartões de conteúdo */
+  .cartao {
+    background: var(--superficie);
+    border: 2px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 1.2rem 1.25rem;
+    margin: 1rem 0;
+    box-shadow: var(--sombra);
+  }
+  .cartao h3 {
+    margin: 0 0 .85rem;
+    font-size: 1.18rem;
+    color: var(--primaria);
+    line-height: 1.3;
+  }
+  .cartao p:last-child { margin-bottom: 0; }
+
+  /* Lista de passos numerados com bolinhas grandes */
+  ol.passos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: passo;
+  }
+  ol.passos li {
+    counter-increment: passo;
+    position: relative;
+    padding-left: 2.75rem;
+    margin-bottom: .95rem;
+    min-height: 2rem;
+  }
+  ol.passos li:last-child { margin-bottom: 0; }
+  ol.passos li::before {
+    content: counter(passo);
+    position: absolute;
+    left: 0;
+    top: .05rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--primaria);
+    color: var(--primaria-texto);
+    font-weight: 800;
+    font-size: .95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  ul.lista-alerta {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+  }
+  ul.lista-alerta li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: .65rem;
+  }
+  ul.lista-alerta li::before {
+    content: "!";
+    position: absolute;
+    left: 0;
+    top: .15rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: var(--perigo-fundo);
+    color: var(--perigo);
+    border: 2px solid var(--perigo-borda);
+    font-weight: 900;
+    font-size: .85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Caixa "O que fazer" nos cartões de golpe */
+  .acao-segura {
+    margin-top: .85rem;
+    padding: .85rem 1rem;
+    border-radius: 12px;
+    background: var(--sucesso-fundo);
+    color: var(--sucesso);
+    border-left: 6px solid var(--sucesso-borda);
+    font-weight: 600;
+  }
+  .acao-segura strong { display: block; margin-bottom: .15rem; }
+
+  /* Números de emergência */
+  .telefones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 560px) {
+    .telefones { grid-template-columns: 1fr; }
+  }
+  .tel-box {
+    background: var(--perigo-fundo);
+    border: 2px solid var(--perigo-borda);
+    border-radius: 14px;
+    padding: .9rem 1rem;
+    color: var(--perigo);
+  }
+  .tel-num {
+    display: block;
+    font-size: 1.45rem;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .tel-desc {
+    display: block;
+    font-size: .88rem;
+    margin-top: .25rem;
+    color: var(--texto);
+  }
+
+  /* Navegação no rodapé da seção */
+  .nav-rodape {
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .nav-rodape .botao { flex: 1 1 12rem; }
+
+  /* QUIZ */
+  .quiz-progresso-wrap {
+    margin-bottom: 1rem;
+  }
+  .quiz-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .4rem;
+    font-weight: 700;
+    color: var(--texto-suave);
+    font-size: .95rem;
+  }
+  .barra-progresso {
+    width: 100%;
+    height: 12px;
+    background: var(--borda);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .barra-progresso-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primaria);
+    border-radius: 999px;
+    transition: width .3s ease;
+  }
+
+  .mensagem-card {
+    background: var(--superficie);
+    border: 2px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 1.25rem;
+    box-shadow: var(--sombra);
+    margin-bottom: 1rem;
+  }
+  .mensagem-tipo {
+    display: inline-block;
+    font-size: .8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--primaria);
+    background: var(--primaria-clara);
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    margin-bottom: .65rem;
+  }
+  .mensagem-balao {
+    background: #e7f8df;
+    color: #111827;
+    border-radius: 14px;
+    padding: 1rem 1.15rem;
+    border-left: 6px solid #16a34a;
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  :root[data-contraste="alto"] .mensagem-balao {
+    background: #1a1a1a;
+    color: #ffffff;
+    border-left-color: #ffd60a;
+    border: 2px solid #ffffff;
+  }
+  .quiz-ouvir-btn {
+    margin-top: .8rem;
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 700;
+    padding: .45rem .9rem;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 2px solid var(--borda);
+    background: var(--superficie-suave);
+    color: var(--texto);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .quiz-ouvir-btn:hover { border-color: var(--primaria); }
+
+  .opcoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 540px) {
+    .opcoes { grid-template-columns: 1fr; }
+  }
+  .btn-escolha {
+    font: inherit;
+    font-size: 1.12rem;
+    font-weight: 800;
+    min-height: 68px;
+    padding: .9rem 1rem;
+    border-radius: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    transition: transform .1s ease, box-shadow .15s ease, opacity .15s ease;
+  }
+  .btn-escolha:active:not(:disabled) { transform: scale(0.98); }
+  .btn-escolha:disabled { opacity: .55; cursor: not-allowed; }
+  .btn-golpe {
+    background: var(--perigo-fundo);
+    color: var(--perigo);
+    border: 3px solid var(--perigo-borda);
+  }
+  .btn-golpe:hover:not(:disabled) {
+    background: var(--perigo);
+    color: #ffffff;
+    box-shadow: var(--sombra-hover);
+  }
+  .btn-seguro {
+    background: var(--sucesso-fundo);
+    color: var(--sucesso);
+    border: 3px solid var(--sucesso-borda);
+  }
+  .btn-seguro:hover:not(:disabled) {
+    background: var(--sucesso);
+    color: #ffffff;
+    box-shadow: var(--sombra-hover);
+  }
+
+  .resposta {
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--raio);
+    margin: 1rem 0;
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+  .resposta strong {
+    display: block;
+    font-size: 1.15rem;
+    margin-bottom: .3rem;
+  }
+  .resposta.certa {
+    background: var(--sucesso-fundo);
+    color: var(--sucesso);
+    border: 3px solid var(--sucesso-borda);
+  }
+  .resposta.errada {
+    background: var(--perigo-fundo);
+    color: var(--perigo);
+    border: 3px solid var(--perigo-borda);
+  }
+
+  .resultado-final {
+    text-align: center;
+    background: var(--superficie);
+    border: 3px solid var(--primaria);
+    border-radius: var(--raio);
+    padding: 1.5rem 1.25rem;
+    box-shadow: var(--sombra);
+  }
+  .placar-numero {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--primaria);
+    line-height: 1.1;
+    margin: .5rem 0;
+  }
+
+  footer {
+    text-align: center;
+    font-size: .85rem;
+    color: var(--texto-suave);
+    padding: 1.5rem 1rem 2.5rem;
+    border-top: 1px solid var(--borda);
+    max-width: 48rem;
+    margin: 0 auto;
+  }
+  .icone-svg {
+    width: 1.35em;
+    height: 1.35em;
+    flex-shrink: 0;
+  }
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Ir direto para o conteúdo</a>
+
 <header>
-  <h1>Conecta Sênior</h1>
-  <div class="ferramentas" role="toolbar" aria-label="Ajustes de leitura">
-    <button type="button" id="maior" aria-label="Aumentar letra">A+</button>
-    <button type="button" id="menor" aria-label="Diminuir letra">A−</button>
-    <button type="button" id="ouvir">🔊 Ouvir</button>
+  <div class="topo-interno">
+    <div class="marca-linha">
+      <a class="marca" href="#inicio" aria-label="Conecta Sênior — Voltar para a página inicial">
+        <span class="marca-icone" aria-hidden="true">
+          <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>
+          <h1>Conecta Sênior</h1>
+          <span class="marca-sub">Guia simples do celular e proteção contra golpes</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="ferramentas" role="toolbar" aria-label="Ajustes de leitura">
+      <button type="button" class="btn-tool" id="maior" aria-label="Aumentar o tamanho da letra">
+        <span>A+</span> <span>Letra maior</span>
+      </button>
+      <button type="button" class="btn-tool" id="menor" aria-label="Diminuir o tamanho da letra">
+        <span>A−</span> <span>Letra menor</span>
+      </button>
+      <button type="button" class="btn-tool" id="ouvir" aria-pressed="false">
+        <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <span id="ouvir-label">Ouvir página</span>
+      </button>
+      <button type="button" class="btn-tool" id="contraste" aria-pressed="false">
+        <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>
+        </svg>
+        <span id="contraste-label">Alto contraste</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<main>
+<div id="aviso-status" class="aviso-status" role="status" aria-live="polite" hidden></div>
+
+<main id="conteudo">
   <!-- INÍCIO -->
-  <section id="inicio" class="ativa">
-    <p>Olá! Esta cartilha ajuda você a usar o celular com mais <strong>calma e segurança</strong>. Escolha um assunto:</p>
-    <nav aria-label="Assuntos">
-      <ul>
-        <li><a class="botao" href="#facil">📱 Deixar o celular mais fácil</a></li>
-        <li><a class="botao" href="#whatsapp">💬 WhatsApp essencial</a></li>
-        <li><a class="botao" href="#internet">🔎 Internet e notícias falsas</a></li>
-        <li><a class="botao" href="#golpes">🛡️ Como reconhecer golpes</a></li>
-        <li><a class="botao" href="#quiz">❓ Jogo: é golpe ou não?</a></li>
-        <li><a class="botao" href="#servicos">🏛️ gov.br e Meu INSS</a></li>
-        <li><a class="botao" href="#ajuda">☎️ Caí num golpe. E agora?</a></li>
+  <section id="inicio" class="ativa" aria-labelledby="titulo-inicio">
+    <div class="boas-vindas">
+      <h2 id="titulo-inicio">Olá! Vamos usar o celular com calma e segurança?</h2>
+      <p>Toque em um dos cartões abaixo para aprender passo a passo. Se a letra estiver pequena, toque em <strong>A+ Letra maior</strong> lá em cima.</p>
+      <div class="selo-privacidade">
+        <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        Sem cadastro e sem coleta de dados pessoais
+      </div>
+    </div>
+
+    <div class="regra" role="note" aria-label="Regra de ouro contra golpes">
+      <p class="regra-titulo">
+        <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Regra de ouro contra golpes
+      </p>
+      <p class="regra-frase">Pediram dinheiro, PIX, senha ou código? Não faça na hora!</p>
+      <div class="regra-passos">
+        <span class="regra-pill">1. Desligue</span>
+        <span class="regra-pill">2. Respire</span>
+        <span class="regra-pill">3. Confirme</span>
+      </div>
+    </div>
+
+    <h3 class="titulo-grade">Escolha o assunto que você quer ver:</h3>
+    <nav aria-label="Assuntos da cartilha">
+      <ul class="menu-grade">
+        <li>
+          <a class="card-menu" href="#facil">
+            <span class="card-icone" aria-hidden="true">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </span>
+            <span class="card-texto">
+              <span class="card-titulo">Celular mais fácil</span>
+              <span class="card-desc">Aumentar a letra e deixar a tela mais clara</span>
+            </span>
+            <span class="card-seta" aria-hidden="true">›</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="card-menu" href="#whatsapp">
+            <span class="card-icone" aria-hidden="true">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </span>
+            <span class="card-texto">
+              <span class="card-titulo">WhatsApp essencial</span>
+              <span class="card-desc">Áudio, videochamada e proteger sua conta</span>
+            </span>
+            <span class="card-seta" aria-hidden="true">›</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="card-menu" href="#internet">
+            <span class="card-icone" aria-hidden="true">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <span class="card-texto">
+              <span class="card-titulo">Internet e notícias</span>
+              <span class="card-desc">Pesquisar falando e descobrir notícia falsa</span>
+            </span>
+            <span class="card-seta" aria-hidden="true">›</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="card-menu" href="#golpes">
+            <span class="card-icone" aria-hidden="true">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
+            <span class="card-texto">
+              <span class="card-titulo">Reconhecer golpes</span>
+              <span class="card-desc">Falso parente, falso banco, links e códigos</span>
+            </span>
+            <span class="card-seta" aria-hidden="true">›</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="card-menu" href="#servicos">
+            <span class="card-icone" aria-hidden="true">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"/>
+                <path d="M5 21V7l7-4 7 4v14"/>
+                <path d="M9 21v-6h6v6"/>
+              </svg>
+            </span>
+            <span class="card-texto">
+              <span class="card-titulo">gov.br e Meu INSS</span>
+              <span class="card-desc">Baixar o aplicativo certo e consultar seu benefício</span>
+            </span>
+            <span class="card-seta" aria-hidden="true">›</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="card-menu destaque-ajuda" href="#ajuda">
+            <span class="card-icone" aria-hidden="true">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <span class="card-texto">
+              <span class="card-titulo">Caí num golpe. E agora?</span>
+              <span class="card-desc">Passo a passo rápido e telefones úteis</span>
+            </span>
+            <span class="card-seta" aria-hidden="true">›</span>
+          </a>
+        </li>
+
+        <li class="card-menu-wrap" style="display:contents;">
+          <a class="card-menu destaque-quiz" href="#quiz">
+            <span class="card-icone" aria-hidden="true">
+              <svg class="icone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </span>
+            <span class="card-texto">
+              <span class="etiqueta">Pratique aqui</span>
+              <span class="card-titulo">Jogo: É golpe ou não?</span>
+              <span class="card-desc">Treine com 8 situações reais do dia a dia e veja na hora se você acertou</span>
+            </span>
+            <span class="card-seta" aria-hidden="true">›</span>
+          </a>
+        </li>
       </ul>
     </nav>
-    <div class="regra">Regra de ouro: pediram dinheiro, senha ou código? <br>Desligue, respire e confirme ligando para um número que você já conhece.</div>
   </section>
 
   <!-- CELULAR FÁCIL -->
-  <section id="facil">
-    <h2>📱 Deixar o celular mais fácil</h2>
+  <section id="facil" aria-labelledby="titulo-facil">
+    <div class="barra-volta">
+      <a class="botao secundario" href="#inicio">⬅ Voltar para todos os assuntos</a>
+    </div>
+    <div class="secao-cabecalho">
+      <h2 id="titulo-facil">Deixar o celular mais fácil</h2>
+    </div>
+
     <div class="cartao">
-      <h3>Aumentar a letra</h3>
+      <h3>Como aumentar a letra do celular</h3>
       <ol class="passos">
-        <li>Abra o aplicativo <strong>Configurações</strong> (ícone de engrenagem ⚙️).</li>
-        <li>Toque em <strong>Tela</strong> (em alguns celulares: <strong>Acessibilidade</strong>).</li>
-        <li>Toque em <strong>Tamanho da fonte</strong> e arraste a bolinha para a direita.</li>
+        <li>Abra o aplicativo <strong>Configurações</strong> (o ícone que parece uma engrenagem ⚙️).</li>
+        <li>Toque em <strong>Tela</strong> (em alguns celulares está escrito <strong>Acessibilidade</strong>).</li>
+        <li>Toque em <strong>Tamanho da fonte</strong> e arraste a bolinha para a direita até ficar confortável.</li>
       </ol>
     </div>
+
     <div class="cartao">
-      <h3>Deixar a tela mais clara</h3>
+      <h3>Como deixar a tela mais clara</h3>
       <ol class="passos">
-        <li>Passe o dedo de cima para baixo no topo da tela.</li>
-        <li>Arraste a barra do sol ☀️ para a direita.</li>
+        <li>Passe o dedo de cima para baixo, começando bem no topo da tela.</li>
+        <li>Procure a barrinha com o desenho de um sol ☀️ e arraste para a direita.</li>
       </ol>
     </div>
-    <p class="voltar"><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+
+    <div class="nav-rodape">
+      <a class="botao secundario" href="#inicio">⬅ Voltar ao início</a>
+      <a class="botao" href="#whatsapp">Próximo: WhatsApp ➡</a>
+    </div>
   </section>
 
   <!-- WHATSAPP -->
-  <section id="whatsapp">
-    <h2>💬 WhatsApp essencial</h2>
+  <section id="whatsapp" aria-labelledby="titulo-whatsapp">
+    <div class="barra-volta">
+      <a class="botao secundario" href="#inicio">⬅ Voltar para todos os assuntos</a>
+    </div>
+    <div class="secao-cabecalho">
+      <h2 id="titulo-whatsapp">WhatsApp essencial</h2>
+    </div>
+
     <div class="cartao">
-      <h3>Mandar um áudio</h3>
+      <h3>Mandar uma mensagem de voz (áudio)</h3>
       <ol class="passos">
         <li>Abra a conversa com a pessoa.</li>
-        <li>Segure o botão do microfone 🎤 enquanto fala.</li>
-        <li>Solte o dedo para enviar. Arraste para a esquerda para cancelar.</li>
+        <li>Segure o dedo no botão verde do <strong>microfone</strong> 🎤 enquanto fala.</li>
+        <li>Solte o dedo para enviar. Se errar, arraste o dedo para a esquerda para cancelar.</li>
       </ol>
     </div>
+
     <div class="cartao">
-      <h3>Fazer uma videochamada</h3>
+      <h3>Fazer uma chamada de vídeo</h3>
       <ol class="passos">
         <li>Abra a conversa com a pessoa.</li>
-        <li>Toque no ícone da câmera 📹 no alto da tela.</li>
-        <li>Para desligar, toque no botão vermelho.</li>
+        <li>Toque no desenho da <strong>câmera</strong> 📹 no canto de cima da tela.</li>
+        <li>Quando terminar de conversar, toque no <strong>botão vermelho</strong> para desligar.</li>
       </ol>
     </div>
+
     <div class="cartao">
-      <h3>Proteger sua conta (muito importante!)</h3>
+      <h3>Proteger seu WhatsApp (muito importante!)</h3>
       <ol class="passos">
-        <li>Toque nos três pontinhos ⋮ e depois em <strong>Configurações</strong>.</li>
+        <li>Na tela inicial do WhatsApp, toque nos <strong>três pontinhos ⋮</strong> lá em cima e depois em <strong>Configurações</strong>.</li>
         <li>Toque em <strong>Conta</strong> e depois em <strong>Confirmação em duas etapas</strong>.</li>
-        <li>Toque em <strong>Ativar</strong> e crie um PIN de 6 números que você vá lembrar.</li>
-        <li><strong>Nunca</strong> conte esse PIN para ninguém.</li>
+        <li>Toque em <strong>Ativar</strong> e escolha uma senha (PIN) de 6 números que você lembre fácil.</li>
+        <li>Anote num lugar seguro em casa e <strong>nunca</strong> conte essa senha para ninguém.</li>
       </ol>
     </div>
-    <p class="voltar"><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+
+    <div class="nav-rodape">
+      <a class="botao secundario" href="#inicio">⬅ Voltar ao início</a>
+      <a class="botao" href="#internet">Próximo: Internet e notícias ➡</a>
+    </div>
   </section>
 
   <!-- INTERNET -->
-  <section id="internet">
-    <h2>🔎 Internet e notícias falsas</h2>
+  <section id="internet" aria-labelledby="titulo-internet">
+    <div class="barra-volta">
+      <a class="botao secundario" href="#inicio">⬅ Voltar para todos os assuntos</a>
+    </div>
+    <div class="secao-cabecalho">
+      <h2 id="titulo-internet">Internet e notícias falsas</h2>
+    </div>
+
     <div class="cartao">
-      <h3>Pesquisar falando</h3>
+      <h3>Pesquisar no Google falando (sem precisar digitar)</h3>
       <ol class="passos">
-        <li>Abra o Google e toque no microfone 🎤 da barra de pesquisa.</li>
-        <li>Fale o que quer saber, por exemplo: “farmácia aberta agora em João Monlevade”.</li>
+        <li>Abra o aplicativo do <strong>Google</strong> e toque no desenho do <strong>microfone</strong> 🎤 na barra de pesquisa.</li>
+        <li>Fale devagar o que deseja saber — por exemplo: <em>“farmácia aberta agora em João Monlevade”</em>.</li>
       </ol>
     </div>
+
     <div class="cartao">
-      <h3>Desconfie quando a mensagem…</h3>
-      <ul>
-        <li>pede para “compartilhar com todos” urgente;</li>
-        <li>não diz de onde veio a informação nem a data;</li>
-        <li>usa MUITAS LETRAS MAIÚSCULAS e pontos de exclamação!!!;</li>
-        <li>promete dinheiro fácil ou fala de “benefício liberado”.</li>
+      <h3>Desconfie quando uma mensagem…</h3>
+      <ul class="lista-alerta">
+        <li>pede para <strong>“compartilhar com todos”</strong> com urgência;</li>
+        <li>não diz de onde veio a notícia nem a data;</li>
+        <li>usa <strong>MUITAS LETRAS MAIÚSCULAS</strong> e vários pontos de exclamação!!!</li>
+        <li>promete dinheiro fácil, brinde grátis ou “benefício liberado hoje”.</li>
       </ul>
-      <p>Na dúvida, pesquise o assunto no Google e veja se jornais conhecidos também falam dele.</p>
+      <div class="acao-segura">
+        <strong>Na dúvida, confira antes de repassar:</strong>
+        Pesquise o assunto no Google e veja se jornais conhecidos também estão falando sobre isso.
+      </div>
     </div>
-    <p class="voltar"><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+
+    <div class="nav-rodape">
+      <a class="botao secundario" href="#inicio">⬅ Voltar ao início</a>
+      <a class="botao" href="#golpes">Próximo: Reconhecer golpes ➡</a>
+    </div>
   </section>
 
   <!-- GOLPES -->
-  <section id="golpes">
-    <h2>🛡️ Como reconhecer golpes</h2>
-    <div class="cartao">
-      <h3>Falso parente</h3>
-      <p>Alguém diz que é seu filho ou neto, que “trocou de número”, e logo pede dinheiro.</p>
-      <p><strong>O que fazer:</strong> ligue para o número antigo da pessoa, que você já tem salvo.</p>
+  <section id="golpes" aria-labelledby="titulo-golpes">
+    <div class="barra-volta">
+      <a class="botao secundario" href="#inicio">⬅ Voltar para todos os assuntos</a>
     </div>
-    <div class="cartao">
-      <h3>Falso funcionário do banco</h3>
-      <p>Ligam dizendo que há uma compra estranha e pedem senha, código ou que você faça um PIX “de segurança”.</p>
-      <p><strong>O que fazer:</strong> desligue. Ligue você mesmo para o número que está atrás do seu cartão.</p>
+    <div class="secao-cabecalho">
+      <h2 id="titulo-golpes">Como reconhecer golpes</h2>
     </div>
+
     <div class="cartao">
-      <h3>Link falso</h3>
-      <p>Mensagem diz que seu CPF vai ser bloqueado, que há um prêmio ou uma entrega parada, e manda clicar num link.</p>
-      <p><strong>O que fazer:</strong> não clique. Bancos e órgãos públicos não mandam links pedindo dados.</p>
+      <h3>1. Golpe do falso parente</h3>
+      <p>Alguém manda mensagem com a foto do seu filho ou neto, diz que <strong>“trocou de número”</strong> e logo pede um PIX urgente.</p>
+      <div class="acao-segura">
+        <strong>O que fazer:</strong>
+        Não transfira nada. Ligue para o número antigo da pessoa, que já está salvo no seu celular, ou peça um áudio/videochamada.
+      </div>
     </div>
+
     <div class="cartao">
-      <h3>Pedido de código</h3>
-      <p>Alguém diz que mandou um código “por engano” e pede para você repassar.</p>
-      <p><strong>O que fazer:</strong> nunca passe códigos. Com ele, roubam seu WhatsApp.</p>
+      <h3>2. Falso funcionário do banco</h3>
+      <p>Ligam dizendo que existe uma compra estranha no seu cartão e pedem senha, código por SMS ou um PIX “para cancelar”.</p>
+      <div class="acao-segura">
+        <strong>O que fazer:</strong>
+        Desligue na hora. Banco nenhum pede senha, código ou PIX por telefone. Se quiser conferir, ligue você mesmo para o número escrito atrás do seu cartão.
+      </div>
     </div>
-    <div class="regra">Desligue, respire e confirme.</div>
-    <p class="voltar"><a class="botao" href="#quiz">Jogar: é golpe ou não? ➡</a></p>
-    <p><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+
+    <div class="cartao">
+      <h3>3. Link falso por SMS ou WhatsApp</h3>
+      <p>Chega um aviso dizendo que seu CPF será bloqueado, que há uma encomenda parada ou um prêmio esperando, com um link para clicar.</p>
+      <div class="acao-segura">
+        <strong>O que fazer:</strong>
+        Não clique no link e apague a mensagem. Bancos e órgãos públicos não mandam links pedindo seus dados.
+      </div>
+    </div>
+
+    <div class="cartao">
+      <h3>4. Pedido de código de 6 números</h3>
+      <p>Alguém diz que mandou um código para o seu celular “por engano” e pede para você repassar os números.</p>
+      <div class="acao-segura">
+        <strong>O que fazer:</strong>
+        Nunca passe esse código para ninguém. É com ele que os golpistas roubam a sua conta do WhatsApp.
+      </div>
+    </div>
+
+    <div class="regra">
+      <p class="regra-frase" style="margin:0;">Lembre sempre: Desligue, respire e confirme.</p>
+    </div>
+
+    <div class="nav-rodape">
+      <a class="botao secundario" href="#inicio">⬅ Voltar ao início</a>
+      <a class="botao" href="#quiz">Treinar no jogo: É golpe ou não? ➡</a>
+    </div>
   </section>
 
   <!-- QUIZ -->
-  <section id="quiz">
-    <h2>❓ É golpe ou não?</h2>
-    <p id="quiz-contador" aria-live="polite"></p>
-    <div class="mensagem" id="quiz-situacao"></div>
-    <div class="opcoes">
-      <button type="button" data-resposta="golpe">🚫 É golpe</button>
-      <button type="button" data-resposta="seguro">✅ É seguro</button>
+  <section id="quiz" aria-labelledby="titulo-quiz">
+    <div class="barra-volta">
+      <a class="botao secundario" href="#inicio">⬅ Voltar para todos os assuntos</a>
     </div>
-    <div id="quiz-retorno" class="resposta" hidden aria-live="polite"></div>
-    <p><button type="button" id="quiz-proxima" hidden>Próxima situação ➡</button></p>
-    <p class="voltar"><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+    <div class="secao-cabecalho">
+      <h2 id="titulo-quiz">Jogo: É golpe ou não?</h2>
+    </div>
+
+    <div id="quiz-jogo">
+      <div class="quiz-progresso-wrap">
+        <div class="quiz-topo">
+          <span id="quiz-contador" aria-live="polite">Situação 1 de 8</span>
+          <span id="quiz-pontos">Acertos: 0</span>
+        </div>
+        <div class="barra-progresso" aria-hidden="true">
+          <div class="barra-progresso-fill" id="quiz-barra"></div>
+        </div>
+      </div>
+
+      <div class="mensagem-card">
+        <span class="mensagem-tipo" id="quiz-tipo">Mensagem recebida</span>
+        <div class="mensagem-balao" id="quiz-situacao"></div>
+        <button type="button" class="quiz-ouvir-btn" id="quiz-ouvir">
+          🔊 Ouvir esta situação
+        </button>
+      </div>
+
+      <div class="opcoes" id="quiz-opcoes">
+        <button type="button" class="btn-escolha btn-golpe" data-resposta="golpe">
+          🚫 É GOLPE
+        </button>
+        <button type="button" class="btn-escolha btn-seguro" data-resposta="seguro">
+          ✅ É SEGURO
+        </button>
+      </div>
+
+      <div id="quiz-retorno" class="resposta" hidden aria-live="polite"></div>
+
+      <p style="margin-top:1rem;">
+        <button type="button" class="primario" id="quiz-proxima" style="width:100%;" hidden>Próxima situação ➡</button>
+      </p>
+    </div>
+
+    <div id="quiz-fim" class="resultado-final" hidden>
+      <h3 style="margin:0; font-size:1.3rem;">Fim do jogo!</h3>
+      <div class="placar-numero" id="quiz-placar-final"></div>
+      <p id="quiz-mensagem-final" style="margin:.5rem 0 1.25rem;"></p>
+      <div class="nav-rodape" style="margin-top:0;">
+        <button type="button" class="primario" id="quiz-recomecar" style="flex:1 1 12rem;">🔄 Jogar de novo</button>
+        <a class="botao secundario" href="#golpes">🛡️ Rever os golpes</a>
+      </div>
+    </div>
+
+    <div class="nav-rodape">
+      <a class="botao secundario" href="#inicio">⬅ Voltar ao início</a>
+    </div>
   </section>
 
   <!-- SERVIÇOS -->
-  <section id="servicos">
-    <h2>🏛️ gov.br e Meu INSS</h2>
-    <div class="cartao">
-      <ol class="passos">
-        <li>Baixe os aplicativos <strong>somente</strong> pela loja do celular (Play Store ou App Store).</li>
-        <li>Procure por “Meu INSS” e confira se o autor é o governo federal.</li>
-        <li>Entre com sua conta <strong>gov.br</strong> (CPF e senha). A senha é só sua.</li>
-        <li>No Meu INSS você pode ver o extrato do benefício e agendar atendimentos.</li>
-      </ol>
-      <p>O INSS <strong>não liga</strong> pedindo senha nem pede pagamento para liberar benefício.</p>
+  <section id="servicos" aria-labelledby="titulo-servicos">
+    <div class="barra-volta">
+      <a class="botao secundario" href="#inicio">⬅ Voltar para todos os assuntos</a>
     </div>
-    <p class="voltar"><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+    <div class="secao-cabecalho">
+      <h2 id="titulo-servicos">gov.br e Meu INSS</h2>
+    </div>
+
+    <div class="cartao">
+      <h3>Como acessar com segurança</h3>
+      <ol class="passos">
+        <li>Baixe os aplicativos <strong>somente</strong> pela loja oficial do celular (<strong>Play Store</strong> no Android ou <strong>App Store</strong> no iPhone).</li>
+        <li>Procure por <strong>“Meu INSS”</strong> e confira se o criador é <strong>Serviços e Informações do Brasil</strong> (governo federal).</li>
+        <li>Entre com sua conta <strong>gov.br</strong> (seu CPF e sua senha). Essa senha é pessoal e não deve ser dividida.</li>
+        <li>Dentro do Meu INSS você pode consultar seu extrato de pagamento, ver datas e agendar atendimentos.</li>
+      </ol>
+      <div class="acao-segura">
+        <strong>Atenção:</strong>
+        O INSS nunca liga pedindo sua senha nem cobra taxa ou PIX para liberar benefício.
+      </div>
+    </div>
+
+    <div class="nav-rodape">
+      <a class="botao secundario" href="#inicio">⬅ Voltar ao início</a>
+      <a class="botao" href="#ajuda">Próximo: Caí num golpe ➡</a>
+    </div>
   </section>
 
   <!-- AJUDA -->
-  <section id="ajuda">
-    <h2>☎️ Caí num golpe. E agora?</h2>
-    <div class="cartao">
-      <ol class="passos">
-        <li><strong>Ligue para o seu banco</strong> pelo número atrás do cartão e peça o bloqueio. Se fez PIX, peça o “Mecanismo Especial de Devolução”.</li>
-        <li><strong>Registre um boletim de ocorrência</strong> na delegacia ou pela internet (Delegacia Virtual da Polícia Civil de MG).</li>
-        <li><strong>Avise a família</strong> e os contatos, se o seu WhatsApp foi roubado.</li>
-        <li>Violência ou abuso contra a pessoa idosa: <strong>Disque 100</strong> (gratuito).</li>
-        <li>Emergência: <strong>190</strong> (Polícia Militar).</li>
-      </ol>
-      <p>Cair num golpe não é vergonha. Os golpistas são profissionais. Pedir ajuda rápido aumenta a chance de recuperar o dinheiro.</p>
+  <section id="ajuda" aria-labelledby="titulo-ajuda">
+    <div class="barra-volta">
+      <a class="botao secundario" href="#inicio">⬅ Voltar para todos os assuntos</a>
     </div>
-    <p class="voltar"><a class="botao" href="#inicio">⬅ Voltar ao início</a></p>
+    <div class="secao-cabecalho">
+      <h2 id="titulo-ajuda">Caí num golpe. E agora?</h2>
+    </div>
+
+    <div class="cartao">
+      <h3>Respire fundo e siga estes passos rápido:</h3>
+      <ol class="passos">
+        <li><strong>Ligue para o seu banco</strong> usando o telefone atrás do cartão e peça o bloqueio. Se você fez um PIX, peça o <strong>Mecanismo Especial de Devolução (MED)</strong>.</li>
+        <li><strong>Faça um Boletim de Ocorrência</strong> na delegacia ou pela internet, na Delegacia Virtual da Polícia Civil de MG.</li>
+        <li><strong>Avise sua família e amigos</strong>, principalmente se o seu WhatsApp foi invadido, para que ninguém mande dinheiro achando que é você.</li>
+      </ol>
+
+      <div class="telefones">
+        <div class="tel-box">
+          <span class="tel-num">Disque 100</span>
+          <span class="tel-desc">Direitos Humanos — gratuito, para denunciar violência ou abuso contra a pessoa idosa.</span>
+        </div>
+        <div class="tel-box">
+          <span class="tel-num">Ligue 190</span>
+          <span class="tel-desc">Polícia Militar — em caso de emergência ou risco imediato.</span>
+        </div>
+      </div>
+
+      <div class="acao-segura">
+        <strong>Você não tem culpa:</strong>
+        Cair num golpe não é vergonha. Os golpistas enganam pessoas de todas as idades. Pedir ajuda rápido aumenta a chance de resolver.
+      </div>
+    </div>
+
+    <div class="nav-rodape">
+      <a class="botao secundario" href="#inicio">⬅ Voltar ao início</a>
+    </div>
   </section>
 </main>
 
 <footer>
-  Projeto de extensão <strong>Conecta Sênior</strong> — UFOP / DECSI, João Monlevade–MG, 2026.<br>
-  Esta página não coleta nenhum dado pessoal.
+  <strong>Conecta Sênior</strong> — Projeto de Extensão UFOP / DECSI, João Monlevade–MG (2026).<br>
+  Página gratuita, acessível e sem coleta de dados pessoais.
 </footer>
 
 <script>
-  // Navegação por âncoras: mostra só a seção escolhida
-  function mostrarSecao(id) {
-    id = id || (location.hash || "#inicio").slice(1);
-    var alvo = document.getElementById(id);
-    if (!alvo || alvo.tagName !== "SECTION") alvo = document.getElementById("inicio");
-    document.querySelectorAll("section").forEach(function (s) { s.classList.toggle("ativa", s === alvo); });
-    window.speechSynthesis && speechSynthesis.cancel();
-    window.scrollTo(0, 0);
-    if (alvo.id === "quiz") iniciarQuiz();
-  }
-  window.addEventListener("popstate", function () { mostrarSecao(); });
-  document.addEventListener("click", function (e) {
-    var link = e.target.closest('a[href^="#"]');
-    if (!link) return;
-    e.preventDefault();
-    var id = link.getAttribute("href").slice(1);
-    try { history.pushState(null, "", "#" + id); } catch (erro) {}
-    mostrarSecao(id);
-  });
+  (function () {
+    // 1. Aviso discreto de feedback
+    var elStatus = document.getElementById("aviso-status");
+    var timerStatus = null;
+    function avisar(msg) {
+      elStatus.textContent = msg;
+      elStatus.hidden = false;
+      clearTimeout(timerStatus);
+      timerStatus = setTimeout(function () { elStatus.hidden = true; }, 2200);
+    }
 
-  // Tamanho da letra (lembrado neste aparelho, quando possível)
-  var tamanho = 20;
-  try { tamanho = parseInt(localStorage.getItem("cs-tamanho"), 10) || 20; } catch (e) {}
-  function aplicarTamanho() {
-    document.documentElement.style.setProperty("--tamanho", tamanho + "px");
-    try { localStorage.setItem("cs-tamanho", tamanho); } catch (e) {}
-  }
-  document.getElementById("maior").onclick = function () { tamanho = Math.min(tamanho + 2, 34); aplicarTamanho(); };
-  document.getElementById("menor").onclick = function () { tamanho = Math.max(tamanho - 2, 16); aplicarTamanho(); };
-  aplicarTamanho();
+    // 2. Navegação entre seções
+    function mostrarSecao(id) {
+      id = id || (location.hash || "#inicio").slice(1);
+      var alvo = document.getElementById(id);
+      if (!alvo || alvo.tagName !== "SECTION") alvo = document.getElementById("inicio");
+      document.querySelectorAll("section").forEach(function (s) {
+        s.classList.toggle("ativa", s === alvo);
+      });
+      pararFala();
+      window.scrollTo(0, 0);
+      setTimeout(function () { window.scrollTo(0, 0); }, 0);
+      if (alvo.id === "quiz") iniciarQuiz();
+    }
 
-  // Leitura em voz alta da seção atual
-  var botaoOuvir = document.getElementById("ouvir");
-  if (!("speechSynthesis" in window)) botaoOuvir.hidden = true;
-  botaoOuvir.onclick = function () {
-    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
-    var texto = document.querySelector("section.ativa").innerText.replace(/[⬅➡]/g, "");
-    var fala = new SpeechSynthesisUtterance(texto);
-    fala.lang = "pt-BR";
-    fala.rate = 0.9;
-    speechSynthesis.speak(fala);
-  };
+    window.addEventListener("popstate", function () { mostrarSecao(); });
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      e.preventDefault();
+      var id = link.getAttribute("href").slice(1);
+      try { history.pushState(null, "", "#" + id); } catch (err) {}
+      mostrarSecao(id);
+    });
 
-  // Quiz "É golpe ou não?"
-  var situacoes = [
-    { texto: "“Oi, mãe! Troquei de número, salva esse. Preciso pagar uma conta urgente, faz um PIX pra mim?”", resposta: "golpe",
-      explicacao: "É golpe do falso parente. Ligue para o número antigo da pessoa antes de qualquer coisa." },
-    { texto: "SMS: “Seu CPF será bloqueado hoje. Clique no link para regularizar.”", resposta: "golpe",
-      explicacao: "É golpe. Órgãos públicos não mandam links por SMS. Não clique." },
-    { texto: "Seu neto, que já está salvo nos seus contatos, faz uma videochamada para convidar você para o almoço de domingo.", resposta: "seguro",
-      explicacao: "É seguro. O número é conhecido, você vê a pessoa e ninguém pede dinheiro." },
-    { texto: "Ligação: “Sou do seu banco. Para cancelar uma compra, me informe o código que chegou no seu celular.”", resposta: "golpe",
-      explicacao: "É golpe. O banco nunca pede código, senha ou PIX por telefone. Desligue e ligue para o número do cartão." },
-    { texto: "“Te mandei um código de 6 números por engano. Pode me passar?”", resposta: "golpe",
-      explicacao: "É golpe. Esse código serve para roubar o seu WhatsApp. Nunca repasse." },
-    { texto: "Você mesmo abre o aplicativo Meu INSS, que baixou da loja oficial, para ver o extrato do seu benefício.", resposta: "seguro",
-      explicacao: "É seguro. Foi você quem procurou o serviço, pelo aplicativo oficial." },
-    { texto: "“Parabéns! Você ganhou um prêmio. Pague só a taxa de R$ 49,90 para receber.”", resposta: "golpe",
-      explicacao: "É golpe. Prêmio de verdade não cobra taxa para ser entregue." },
-    { texto: "A farmácia em que você sempre compra manda no WhatsApp: “Seu pedido está pronto para retirar na loja.” Não pede dinheiro nem link.", resposta: "seguro",
-      explicacao: "Provavelmente seguro: é um aviso esperado e não pede nada. Na dúvida, ligue para a loja." }
-  ];
-  var atual = 0, acertos = 0;
-  var elSituacao = document.getElementById("quiz-situacao");
-  var elRetorno = document.getElementById("quiz-retorno");
-  var elContador = document.getElementById("quiz-contador");
-  var elProxima = document.getElementById("quiz-proxima");
-  var botoesResposta = document.querySelectorAll("[data-resposta]");
-
-  function iniciarQuiz() { atual = 0; acertos = 0; mostrarPergunta(); }
-  function mostrarPergunta() {
-    var s = situacoes[atual];
-    elContador.textContent = "Situação " + (atual + 1) + " de " + situacoes.length;
-    elSituacao.textContent = s.texto;
-    elRetorno.hidden = true;
-    elProxima.hidden = true;
-    botoesResposta.forEach(function (b) { b.disabled = false; b.parentElement.hidden = false; });
-  }
-  botoesResposta.forEach(function (b) {
-    b.onclick = function () {
-      var s = situacoes[atual];
-      var certo = b.dataset.resposta === s.resposta;
-      if (certo) acertos++;
-      elRetorno.className = "resposta " + (certo ? "certa" : "errada");
-      elRetorno.textContent = (certo ? "✔ Acertou! " : "✘ Não foi dessa vez. ") + s.explicacao;
-      elRetorno.hidden = false;
-      botoesResposta.forEach(function (x) { x.disabled = true; });
-      elProxima.textContent = atual < situacoes.length - 1 ? "Próxima situação ➡" : "Ver resultado";
-      elProxima.hidden = false;
-      elProxima.focus();
+    // 3. Tamanho da letra
+    var tamanho = 20;
+    try { tamanho = parseInt(localStorage.getItem("cs-tamanho"), 10) || 20; } catch (e) {}
+    function aplicarTamanho(notificar) {
+      document.documentElement.style.setProperty("--tamanho", tamanho + "px");
+      try { localStorage.setItem("cs-tamanho", tamanho); } catch (e) {}
+      if (notificar) {
+        var rotulo = tamanho <= 18 ? "Pequena" : tamanho <= 22 ? "Normal" : tamanho <= 26 ? "Grande" : "Muito grande";
+        avisar("Tamanho da letra: " + rotulo + " (" + tamanho + ")");
+      }
+    }
+    document.getElementById("maior").onclick = function () {
+      if (tamanho >= 32) { avisar("A letra já está no tamanho máximo"); return; }
+      tamanho = Math.min(tamanho + 2, 32);
+      aplicarTamanho(true);
     };
-  });
-  elProxima.onclick = function () {
-    if (atual >= situacoes.length) { iniciarQuiz(); return; }
-    if (atual < situacoes.length - 1) { atual++; mostrarPergunta(); return; }
-    atual = situacoes.length; // fim do jogo
-    elContador.textContent = "Fim do jogo!";
-    elSituacao.textContent = "Você acertou " + acertos + " de " + situacoes.length + ". " +
-      (acertos >= 6 ? "Muito bem! Você já sabe se proteger." : "Vale a pena ler de novo a parte de golpes.");
-    botoesResposta[0].parentElement.hidden = true;
-    elRetorno.hidden = true;
-    elProxima.textContent = "Jogar de novo";
-  };
+    document.getElementById("menor").onclick = function () {
+      if (tamanho <= 16) { avisar("A letra já está no tamanho mínimo"); return; }
+      tamanho = Math.max(tamanho - 2, 16);
+      aplicarTamanho(true);
+    };
+    aplicarTamanho(false);
 
-  mostrarSecao();
+    // 4. Modo Alto Contraste
+    var btnContraste = document.getElementById("contraste");
+    var lblContraste = document.getElementById("contraste-label");
+    var contrasteAtivo = false;
+    try { contrasteAtivo = localStorage.getItem("cs-contraste") === "alto"; } catch (e) {}
+    function aplicarContraste(notificar) {
+      if (contrasteAtivo) {
+        document.documentElement.setAttribute("data-contraste", "alto");
+        btnContraste.classList.add("ativo");
+        btnContraste.setAttribute("aria-pressed", "true");
+        lblContraste.textContent = "Cor normal";
+      } else {
+        document.documentElement.removeAttribute("data-contraste");
+        btnContraste.classList.remove("ativo");
+        btnContraste.setAttribute("aria-pressed", "false");
+        lblContraste.textContent = "Alto contraste";
+      }
+      try { localStorage.setItem("cs-contraste", contrasteAtivo ? "alto" : "normal"); } catch (e) {}
+      if (notificar) avisar(contrasteAtivo ? "Alto contraste ativado" : "Cores normais ativadas");
+    }
+    btnContraste.onclick = function () {
+      contrasteAtivo = !contrasteAtivo;
+      aplicarContraste(true);
+    };
+    aplicarContraste(false);
+
+    // 5. Leitura em voz alta (Web Speech API)
+    var btnOuvir = document.getElementById("ouvir");
+    var lblOuvir = document.getElementById("ouvir-label");
+    var temFala = "speechSynthesis" in window;
+    if (!temFala) {
+      btnOuvir.hidden = true;
+      var qOuvir = document.getElementById("quiz-ouvir");
+      if (qOuvir) qOuvir.hidden = true;
+    }
+
+    function atualizarBotaoFala(falando) {
+      btnOuvir.classList.toggle("ativo", falando);
+      btnOuvir.setAttribute("aria-pressed", falando ? "true" : "false");
+      lblOuvir.textContent = falando ? "Parar leitura" : "Ouvir página";
+    }
+
+    function pararFala() {
+      if (temFala) speechSynthesis.cancel();
+      atualizarBotaoFala(false);
+    }
+
+    function falarTexto(texto) {
+      if (!temFala) return;
+      speechSynthesis.cancel();
+      var limpo = texto.replace(/[⬅➡›🚫✅🔄🛡️🔊]/g, "").trim();
+      if (!limpo) return;
+      var fala = new SpeechSynthesisUtterance(limpo);
+      fala.lang = "pt-BR";
+      fala.rate = 0.9;
+      fala.onstart = function () { atualizarBotaoFala(true); };
+      fala.onend = function () { atualizarBotaoFala(false); };
+      fala.onerror = function () { atualizarBotaoFala(false); };
+      speechSynthesis.speak(fala);
+    }
+
+    btnOuvir.onclick = function () {
+      if (temFala && speechSynthesis.speaking) { pararFala(); return; }
+      var secao = document.querySelector("section.ativa");
+      if (secao) falarTexto(secao.innerText);
+    };
+
+    // 6. Quiz "É golpe ou não?"
+    var situacoes = [
+      {
+        tipo: "Mensagem no WhatsApp",
+        texto: "“Oi, mãe! Troquei de número, salva esse. Preciso pagar uma conta urgente, faz um PIX pra mim?”",
+        resposta: "golpe",
+        explicacao: "É o golpe do falso parente. Nunca faça PIX sem ligar antes para o número antigo da pessoa."
+      },
+      {
+        tipo: "Mensagem de SMS",
+        texto: "“Seu CPF será bloqueado hoje. Clique no link abaixo para regularizar agora.”",
+        resposta: "golpe",
+        explicacao: "É golpe. Órgãos públicos não mandam links por SMS ameaçando bloquear CPF. Não clique."
+      },
+      {
+        tipo: "Chamada de vídeo",
+        texto: "Seu neto, que já está salvo nos seus contatos, faz uma videochamada para convidar você para o almoço de domingo.",
+        resposta: "seguro",
+        explicacao: "É seguro. O número é conhecido, você está vendo a pessoa na tela e ninguém pediu dinheiro."
+      },
+      {
+        tipo: "Ligação telefônica",
+        texto: "“Sou do seu banco. Para cancelar uma compra suspeita, me informe o código que acabou de chegar no seu celular.”",
+        resposta: "golpe",
+        explicacao: "É golpe. O banco nunca pede código, senha ou PIX por telefone. Desligue e ligue para o número atrás do cartão."
+      },
+      {
+        tipo: "Mensagem no WhatsApp",
+        texto: "“Te mandei um código de 6 números por engano. Pode me passar rapidinho?”",
+        resposta: "golpe",
+        explicacao: "É golpe. Esse código serve para roubar a sua conta do WhatsApp. Nunca repasse."
+      },
+      {
+        tipo: "Aplicativo oficial",
+        texto: "Você mesmo abre o aplicativo Meu INSS, que baixou da loja oficial do celular, para ver o extrato do seu benefício.",
+        resposta: "seguro",
+        explicacao: "É seguro. Foi você quem procurou o serviço diretamente pelo aplicativo oficial."
+      },
+      {
+        tipo: "Mensagem de prêmio",
+        texto: "“Parabéns! Você ganhou uma geladeira nova. Pague só a taxa de entrega de R$ 49,90 por PIX para receber.”",
+        resposta: "golpe",
+        explicacao: "É golpe. Prêmio de verdade nunca cobra taxa adiantada para ser entregue."
+      },
+      {
+        tipo: "Mensagem da farmácia",
+        texto: "A farmácia em que você sempre compra avisa no WhatsApp: “Seu pedido está pronto para retirar na loja.” Não pede dinheiro nem link.",
+        resposta: "seguro",
+        explicacao: "É seguro: é um aviso que você já esperava e não pede PIX, senha nem clique em link."
+      }
+    ];
+
+    var atual = 0;
+    var acertos = 0;
+    var elJogo = document.getElementById("quiz-jogo");
+    var elFim = document.getElementById("quiz-fim");
+    var elTipo = document.getElementById("quiz-tipo");
+    var elSituacao = document.getElementById("quiz-situacao");
+    var elRetorno = document.getElementById("quiz-retorno");
+    var elContador = document.getElementById("quiz-contador");
+    var elPontos = document.getElementById("quiz-pontos");
+    var elBarra = document.getElementById("quiz-barra");
+    var elProxima = document.getElementById("quiz-proxima");
+    var botoesResposta = document.querySelectorAll("[data-resposta]");
+
+    document.getElementById("quiz-ouvir").onclick = function () {
+      var s = situacoes[atual];
+      if (s) falarTexto(s.tipo + ". " + s.texto);
+    };
+
+    function iniciarQuiz() {
+      atual = 0;
+      acertos = 0;
+      elJogo.hidden = false;
+      elFim.hidden = true;
+      mostrarPergunta();
+    }
+
+    function mostrarPergunta() {
+      var s = situacoes[atual];
+      elContador.textContent = "Situação " + (atual + 1) + " de " + situacoes.length;
+      elPontos.textContent = "Acertos: " + acertos;
+      elBarra.style.width = ((atual / situacoes.length) * 100) + "%";
+      elTipo.textContent = s.tipo;
+      elSituacao.textContent = s.texto;
+      elRetorno.hidden = true;
+      elProxima.hidden = true;
+      botoesResposta.forEach(function (b) { b.disabled = false; });
+    }
+
+    botoesResposta.forEach(function (b) {
+      b.onclick = function () {
+        pararFala();
+        var s = situacoes[atual];
+        var certo = b.dataset.resposta === s.resposta;
+        if (certo) acertos++;
+        elPontos.textContent = "Acertos: " + acertos;
+        elBarra.style.width = (((atual + 1) / situacoes.length) * 100) + "%";
+        elRetorno.className = "resposta " + (certo ? "certa" : "errada");
+        elRetorno.innerHTML = "<strong>" + (certo ? "✅ Muito bem! Você acertou!" : "⚠️ Atenção! Não foi dessa vez.") + "</strong>" + s.explicacao;
+        elRetorno.hidden = false;
+        botoesResposta.forEach(function (x) { x.disabled = true; });
+        elProxima.textContent = atual < situacoes.length - 1 ? "Próxima situação ➡" : "Ver meu resultado ➡";
+        elProxima.hidden = false;
+        elProxima.focus();
+      };
+    });
+
+    elProxima.onclick = function () {
+      pararFala();
+      if (atual < situacoes.length - 1) {
+        atual++;
+        mostrarPergunta();
+        return;
+      }
+      elJogo.hidden = true;
+      elFim.hidden = false;
+      document.getElementById("quiz-placar-final").textContent = acertos + " de " + situacoes.length + " acertos";
+      document.getElementById("quiz-mensagem-final").textContent =
+        acertos >= 6
+          ? "Parabéns! Você já sabe identificar os principais golpes e se proteger com tranquilidade."
+          : "Muito bom ter praticado! Vale a pena reler a parte de golpes e tentar novamente.";
+    };
+
+    document.getElementById("quiz-recomecar").onclick = iniciarQuiz;
+
+    mostrarSecao();
+  })();
 </script>
 </body>
 </html>
